@@ -1,6 +1,8 @@
 # Sabores de mi Tierra
 
-Punto de venta para un negocio de comida típica colombiana.
+Punto de venta y tienda en línea para productos de emprendimientos locales: café, cacao, vino, granola, panela, chips de plátano y yuca, fruta deshidratada, cúrcuma, galletas y más.
+
+Cada producto guarda el **emprendimiento** que lo produce, y la pestaña Ventas muestra cuánto se vendió de cada uno.
 
 ## Qué hace
 

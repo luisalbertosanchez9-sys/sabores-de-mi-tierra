@@ -50,20 +50,21 @@
     <div class="kpis" id="kpis"></div>
     <div class="two">
       <div class="box"><h3>Ventas del día</h3><div class="scroll"><table class="stack"><thead><tr><th>Hora</th><th>Cliente</th><th>Productos</th><th>Pago</th><th class="r">Total</th><th></th></tr></thead><tbody id="tv"></tbody></table></div></div>
-      <div class="box"><h3>Lo más vendido</h3><div id="top"></div><h3 style="margin-top:18px">Por forma de pago</h3><div id="porpago"></div></div>
+      <div class="box"><h3>Lo más vendido</h3><div id="top"></div><h3 style="margin-top:18px">Por emprendimiento</h3><div id="poremp"></div><h3 style="margin-top:18px">Por forma de pago</h3><div id="porpago"></div></div>
     </div>
   </section>
 
   <section class="view" id="productos">
     <form class="pform" id="pf">
-      <label>Nombre<input id="pn" required placeholder="Ej. Arepa de huevo"></label>
-      <label>Categoría<input id="pc" list="catlist" required placeholder="Comidas"></label>
-      <label>Precio<input id="pp" inputmode="numeric" required placeholder="5000"></label>
+      <label>Nombre<input id="pn" required placeholder="Ej. Café molido 250 g"></label>
+      <label>Categoría<input id="pc" list="catlist" required placeholder="Café y cacao"></label>
+      <label>Emprendimiento<input id="pe" list="emplist" placeholder="Quién lo produce"></label>
+      <label>Precio<input id="pp" inputmode="numeric" required placeholder="18000"></label>
       <label>Inventario<input id="ps" inputmode="numeric" placeholder="Sin límite"></label>
       <button class="btn">Agregar</button>
-      <datalist id="catlist"></datalist>
+      <datalist id="catlist"></datalist><datalist id="emplist"></datalist>
     </form>
-    <div class="box scroll"><table class="stack"><thead><tr><th>Producto</th><th>Categoría</th><th class="r">Precio</th><th class="r">Inventario</th><th></th></tr></thead><tbody id="tp"></tbody></table></div>
+    <div class="box scroll"><table class="stack"><thead><tr><th>Producto</th><th>Categoría</th><th>Emprendimiento</th><th class="r">Precio</th><th class="r">Inventario</th><th></th></tr></thead><tbody id="tp"></tbody></table></div>
     <p class="note">Productos y precios de ejemplo. Cámbialos por los tuyos; los cambios se guardan en este navegador.</p>
   </section>
 </main>

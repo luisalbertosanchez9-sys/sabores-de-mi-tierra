@@ -39,6 +39,7 @@ input,textarea{font:16px "Nunito Sans";color:var(--ink);background:var(--card);b
 .cat{font:800 22px "Baloo 2";margin:18px 0 6px}
 .item{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
 .item b{display:block;font-size:17px;line-height:1.25}
+.item .emp{display:block;font-size:13px;font-weight:700;color:var(--rojo)}
 .item p{margin:2px 0 4px;font-size:14px;color:var(--mut)}
 .item .p{font-weight:800}
 .foto{position:relative;width:92px;height:92px;border-radius:14px;display:grid;place-items:center;font:800 36px "Baloo 2";color:#fff}

@@ -67,7 +67,7 @@ td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
 td.r,th.r{text-align:right;white-space:nowrap}
 .bar{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) auto;gap:8px;align-items:center;margin:6px 0;font-size:14px}
 .bar i{display:block;height:14px;border-radius:7px;background:var(--maiz)}
-.pform{display:grid;grid-template-columns:2fr 1fr 1fr 1fr auto;gap:8px;align-items:end;margin-bottom:16px}
+.pform{display:grid;grid-template-columns:2fr 1.2fr 1.4fr 1fr 1fr auto;gap:8px;align-items:end;margin-bottom:16px}
 .pform label{display:grid;gap:4px;font-weight:700;font-size:14px}
 .pform .btn{min-height:44px;font-size:16px;padding:0 18px}
 .mini{border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;min-height:40px;padding:0 10px;font:700 14px "Nunito Sans";cursor:pointer}
