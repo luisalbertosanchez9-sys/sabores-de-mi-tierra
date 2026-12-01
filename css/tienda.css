@@ -1,7 +1,8 @@
 /* Tienda para clientes: portada tipo "enlace en bio", catálogo y pedido por WhatsApp */
+/* Paleta tomada del logo: chocolate, verde hoja, crema, dorado panela y rojo grano de café */
 :root{color-scheme:light dark;
---bg:light-dark(#f7efdc,#17130c);--card:light-dark(#fffdf6,#221c12);--ink:light-dark(#21180b,#f6ecd6);--mut:light-dark(#6d5d45,#b9a888);
---line:light-dark(#e6d7b4,#3a301f);--maiz:#f2b705;--rojo:light-dark(#b3202a,#ef5a5f);--azul:light-dark(#1f3fa0,#8ea6ff);--wa:#1f8f4e}
+--bg:light-dark(#f3e8d4,#1a120c);--card:light-dark(#fffaf2,#261a12);--ink:light-dark(#3b2314,#f3e6d3);--mut:light-dark(#7a5f48,#c2a98d);
+--line:light-dark(#e8d8bf,#3d2b1e);--choco:#4a2614;--crema:#f6ecd6;--maiz:#c98a2b;--rojo:light-dark(#6b3a1f,#a8622f);--precio:light-dark(#9c2a1c,#e3a173);--azul:light-dark(#3f6b2a,#4f7f35);--ok:light-dark(#3f6b2a,#9cc97f);--wa:#1f8f4e}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
 h1,h2{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.05;margin:0}
@@ -10,8 +11,8 @@ a{color:inherit}
 
 /* Portada */
 #inicio{max-width:520px;margin:auto;padding:40px 20px 48px;text-align:center}
-.logo{width:120px;height:120px;filter:drop-shadow(0 6px 14px rgb(0 0 0/.15))}
-#nombre{font-size:clamp(34px,9vw,46px);font-weight:800;color:var(--rojo);margin-top:14px}
+.logo{width:min(260px,70vw);aspect-ratio:1;border-radius:50%;object-fit:cover;background:#fff;box-shadow:0 8px 24px rgb(74 38 20/.3)}
+#nombre{font-size:clamp(30px,8vw,40px);font-weight:800;color:var(--rojo);margin-top:16px}
 .ubic{display:flex;justify-content:center;align-items:center;gap:4px;color:var(--mut);margin:8px 0 0;font-weight:600}
 .ubic svg{width:18px;height:18px}
 .eslogan{margin:6px 0 0;font-size:18px}
@@ -24,11 +25,11 @@ a{color:inherit}
 .enlace:active{transform:translateY(3px);box-shadow:0 1px 0 rgb(0 0 0/.18)}
 .enlace b{font:800 22px "Baloo 2"}.enlace small{opacity:.9}
 .enlace .ico{position:absolute;left:18px;top:50%;translate:0 -50%;width:42px;height:42px}
-.enlace.fuerte{background:var(--maiz);color:#21180b}
+.enlace.fuerte{background:var(--azul);color:#fff}
 .enlace:focus-visible,.redes a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
 
 /* Barra superior de catálogo y pedido */
-.barra{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;background:var(--maiz);color:#21180b;padding:10px 12px}
+.barra{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;background:var(--choco);color:var(--crema);padding:10px 12px;border-bottom:4px solid var(--maiz)}
 .barra h2{font-size:26px}
 .volver{width:44px;height:44px;display:grid;place-items:center;font:800 34px/1 "Nunito Sans";text-decoration:none}
 .cont{max-width:720px;margin:auto;padding:16px 16px 120px}
@@ -41,7 +42,7 @@ input,textarea{font:16px "Nunito Sans";color:var(--ink);background:var(--card);b
 .item b{display:block;font-size:17px;line-height:1.25}
 .item .emp{display:block;font-size:13px;font-weight:700;color:var(--rojo)}
 .item p{margin:2px 0 4px;font-size:14px;color:var(--mut)}
-.item .p{font-weight:800}
+.item .p{font-weight:800;color:var(--precio)}
 .foto{position:relative;width:92px;height:92px;border-radius:14px;display:grid;place-items:center;font:800 36px "Baloo 2";color:#fff}
 .foto .mas,.qty{position:absolute;bottom:-8px;right:-6px}
 .mas{width:40px;height:40px;border-radius:50%;border:0;background:var(--card);color:var(--rojo);font:800 26px/1 "Nunito Sans";box-shadow:0 2px 8px rgb(0 0 0/.25);cursor:pointer}

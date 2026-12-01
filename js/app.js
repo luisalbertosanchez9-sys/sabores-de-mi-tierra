@@ -11,7 +11,7 @@ const cop=n=>'$'+Math.round(n).toLocaleString('es-CO');
 const num=v=>Number(String(v).replace(/[^\d]/g,''))||0;
 const hoy=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const PAGOS=['Efectivo','Nequi','Daviplata','Tarjeta'];
-const COLS=['#f2b705','#b3202a','#1f3fa0','#e07a1f','#7a4b1e','#d94f70'];
+const COLS=['#6b3a1f','#3f6b2a','#c98a2b','#9c2a1c','#8a5a2b','#5e7d3a'];
 
 // El catálogo de ejemplo (SEED) vive en js/datos.js, compartido con la tienda.
 const SEED=window.SEED;

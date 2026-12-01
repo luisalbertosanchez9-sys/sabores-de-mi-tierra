@@ -4,7 +4,7 @@ const N=window.NEGOCIO;
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const cop=n=>'$'+Math.round(n).toLocaleString('es-CO');
-const COLS=['#f2b705','#b3202a','#1f3fa0','#e07a1f','#7a4b1e','#d94f70'];
+const COLS=['#6b3a1f','#3f6b2a','#c98a2b','#9c2a1c','#8a5a2b','#5e7d3a'];
 const PAGOS=['Efectivo','Nequi','Daviplata','Tarjeta'];
 
 // Productos: si el punto de venta ya los editó en este navegador, se usan esos; si no, el catálogo de ejemplo.

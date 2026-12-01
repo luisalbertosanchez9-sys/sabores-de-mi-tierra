@@ -1,20 +1,21 @@
 /* Sabores de mi Tierra - estilos del punto de venta
    Amarillo maíz dominante, rojo achiote de apoyo, azul cobalto de acento.
    Tipografías: Baloo 2 (títulos) + Nunito Sans (texto). */
+/* Paleta tomada del logo: chocolate, verde hoja, crema, dorado panela y rojo grano de café */
 :root{color-scheme:light dark;
---bg:light-dark(#fffdf6,#17130c);--card:light-dark(#ffffff,#221c12);--ink:light-dark(#21180b,#f6ecd6);--mut:light-dark(#6d5d45,#b9a888);
---line:light-dark(#eadfc6,#3a301f);--maiz:#f2b705;--maiz2:light-dark(#fff3c4,#3b2e08);--rojo:light-dark(#b3202a,#ef5a5f);--azul:light-dark(#1f3fa0,#8ea6ff);--ok:light-dark(#1d7a46,#5fd08f)}
+--bg:light-dark(#f8f1e4,#1a120c);--card:light-dark(#fffaf2,#261a12);--ink:light-dark(#3b2314,#f3e6d3);--mut:light-dark(#7a5f48,#c2a98d);
+--line:light-dark(#e8d8bf,#3d2b1e);--choco:#4a2614;--crema:#f6ecd6;--maiz:#c98a2b;--rojo:light-dark(#6b3a1f,#a8622f);--precio:light-dark(#9c2a1c,#e3a173);--azul:light-dark(#3f6b2a,#4f7f35);--ok:light-dark(#3f6b2a,#9cc97f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
-header{background:var(--maiz);color:#21180b;padding:14px max(4vw,16px) 0;}
+header{background:var(--choco);color:var(--crema);border-bottom:4px solid var(--maiz);padding:14px max(4vw,16px) 0;}
 .top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;max-width:1240px;margin:auto}
 .top h1{font-size:clamp(28px,4vw,40px);font-weight:800}
 .top small{display:block;font:600 14px "Nunito Sans";opacity:.8}
-.logo{width:52px;height:52px;flex:none}
+.logo{width:60px;height:60px;flex:none;border-radius:50%;object-fit:cover;border:3px solid var(--maiz);background:#fff}
 nav{display:flex;gap:4px;max-width:1240px;margin:12px auto 0;overflow-x:auto}
-nav button{flex:none;border:0;background:transparent;font:800 16px "Nunito Sans";padding:12px 18px;border-radius:12px 12px 0 0;cursor:pointer;color:#21180b;min-height:44px}
+nav button{flex:none;border:0;background:transparent;font:800 16px "Nunito Sans";padding:12px 18px;border-radius:12px 12px 0 0;cursor:pointer;color:var(--crema);min-height:44px}
 nav button[aria-selected=true]{background:var(--bg);color:var(--ink)}
 main{max-width:1240px;margin:auto;padding:22px max(4vw,16px) 48px}
 .view{display:none}.view.on{display:block}
@@ -32,7 +33,7 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid 
 .prod[disabled]{opacity:.45;cursor:not-allowed}
 .prod svg{width:100%;height:70px}
 .prod b{font-size:16px;line-height:1.2}
-.prod .p{font:800 18px "Baloo 2";color:var(--rojo);white-space:nowrap}
+.prod .p{font:800 18px "Baloo 2";color:var(--precio);white-space:nowrap}
 .prod .s{font-size:13px;color:var(--mut)}
 .badge{position:absolute;top:8px;right:8px;background:var(--azul);color:#fff;font:800 13px "Nunito Sans";border-radius:99px;min-width:26px;height:26px;display:grid;place-items:center;padding:0 6px}
 .cart{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px;position:sticky;top:12px}
