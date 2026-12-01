@@ -30,7 +30,7 @@ a{color:inherit}
 /* Barra superior de catálogo y pedido */
 .barra{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;background:var(--choco);color:var(--crema);padding:10px 12px;border-bottom:4px solid var(--maiz)}
 .barra h2{font-size:26px}
-.volver{width:44px;height:44px;display:grid;place-items:center;font:800 34px/1 "Nunito Sans";text-decoration:none}
+.volver{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;color:var(--crema);text-decoration:none}.volver:hover{background:rgb(255 255 255/.12)}.volver svg{width:28px;height:28px}
 .cont{max-width:720px;margin:auto;padding:16px 16px 120px}
 input,textarea{font:16px "Nunito Sans";color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:12px;padding:10px 12px;min-height:44px;width:100%}
 .chips{display:flex;gap:6px;overflow-x:auto;margin:12px 0;padding-bottom:4px}
