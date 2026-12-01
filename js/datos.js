@@ -4,7 +4,7 @@
 window.NEGOCIO = {
   nombre: 'Sabores de mi Tierra',
   eslogan: 'Lo mejor de los emprendimientos de nuestra tierra.',
-  ubicacion: 'Colombia',
+  ubicacion: 'Granada, Antioquia',
   // Número de WhatsApp con indicativo de país y sin espacios ni '+', ej. '573001234567'.
   // Mientras esté vacío, la tienda avisa que falta configurarlo.
   whatsapp: '573117564615',
