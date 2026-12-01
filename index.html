@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sabores de mi Tierra</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header>
+  <div class="top">
+    <svg class="logo" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="25" fill="#b3202a"/><circle cx="26" cy="26" r="19" fill="#fff3c4"/><ellipse cx="26" cy="29" rx="13" ry="8" fill="#f2b705"/><ellipse cx="26" cy="27" rx="13" ry="7" fill="#ffd54a"/><circle cx="21" cy="26" r="1.6" fill="#c98b00"/><circle cx="28" cy="25" r="1.6" fill="#c98b00"/><circle cx="32" cy="28" r="1.6" fill="#c98b00"/><path d="M16 17c4-5 16-5 20 0" stroke="#1f3fa0" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+    <div><h1>Sabores de mi Tierra</h1><small>Punto de venta</small></div>
+  </div>
+  <nav role="tablist">
+    <button role="tab" data-v="vender" aria-selected="true">Vender</button>
+    <button role="tab" data-v="ventas" aria-selected="false">Ventas</button>
+    <button role="tab" data-v="productos" aria-selected="false">Productos</button>
+  </nav>
+</header>
+<main>
+  <section class="view on" id="vender">
+    <div class="pos">
+      <div>
+        <div class="tools"><input id="q" type="search" placeholder="Buscar producto…" aria-label="Buscar producto"></div>
+        <div class="chips" id="cats" style="margin-bottom:14px"></div>
+        <div class="grid" id="grid"></div>
+      </div>
+      <aside class="cart" aria-label="Cuenta">
+        <h2>Cuenta</h2>
+        <div id="lines"></div>
+        <div class="tot"><span>Total</span><strong id="total">$0</strong></div>
+        <div class="form">
+          <label>Cliente (opcional)<input id="cliente" placeholder="Nombre o mesa"></label>
+          <div><b style="font-size:14px">Forma de pago</b><div class="pay" id="pay"></div></div>
+          <label id="recibeL">Recibido en efectivo<input id="recibe" inputmode="numeric" placeholder="0"></label>
+          <div id="cambio" class="cambio"></div>
+          <button class="btn" id="cobrar" disabled>Registrar venta</button>
+          <button class="ghost" id="vaciar">Vaciar cuenta</button>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="view" id="ventas">
+    <div class="tools"><label style="font-weight:700">Día <input type="date" id="dia"></label></div>
+    <div class="kpis" id="kpis"></div>
+    <div class="two">
+      <div class="box"><h3>Ventas del día</h3><div class="scroll"><table class="stack"><thead><tr><th>Hora</th><th>Cliente</th><th>Productos</th><th>Pago</th><th class="r">Total</th><th></th></tr></thead><tbody id="tv"></tbody></table></div></div>
+      <div class="box"><h3>Lo más vendido</h3><div id="top"></div><h3 style="margin-top:18px">Por forma de pago</h3><div id="porpago"></div></div>
+    </div>
+  </section>
+
+  <section class="view" id="productos">
+    <form class="pform" id="pf">
+      <label>Nombre<input id="pn" required placeholder="Ej. Arepa de huevo"></label>
+      <label>Categoría<input id="pc" list="catlist" required placeholder="Comidas"></label>
+      <label>Precio<input id="pp" inputmode="numeric" required placeholder="5000"></label>
+      <label>Inventario<input id="ps" inputmode="numeric" placeholder="Sin límite"></label>
+      <button class="btn">Agregar</button>
+      <datalist id="catlist"></datalist>
+    </form>
+    <div class="box scroll"><table class="stack"><thead><tr><th>Producto</th><th>Categoría</th><th class="r">Precio</th><th class="r">Inventario</th><th></th></tr></thead><tbody id="tp"></tbody></table></div>
+    <p class="note">Productos y precios de ejemplo. Cámbialos por los tuyos; los cambios se guardan en este navegador.</p>
+  </section>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<script src="js/app.js"></script>
+</body>
+</html>
