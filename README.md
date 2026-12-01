@@ -10,12 +10,28 @@ Punto de venta para un negocio de comida típica colombiana.
 
 Por ahora los datos se guardan en el navegador (`localStorage`).
 
+## Tienda para clientes (`tienda.html`)
+
+Página para compartir en Instagram, TikTok o el estado de WhatsApp, con ideas tomadas de apps conocidas:
+
+- **Portada tipo enlace en bio** (como Linktree o Beacons): logo, nombre, ubicación, eslogan, íconos de redes y tres botones grandes: Chat de WhatsApp, Catálogo y ¡Haz tu pedido!
+- **Catálogo tipo Rappi**: productos por categoría con descripción, botón `+` para agregar y una barra flotante "Ver pedido" con el total.
+- **Pedido por WhatsApp** (como WhatsApp Business): el cliente pone nombre, domicilio o recoger, dirección y forma de pago, y la página arma el mensaje con el pedido y abre WhatsApp listo para enviar.
+
+### Configurar el negocio
+
+Edita `js/datos.js`, objeto `NEGOCIO`: número de WhatsApp (con 57 al inicio, sin espacios), Instagram, TikTok, ubicación, eslogan, horario y costo del domicilio. Los íconos de redes solo aparecen si tienen enlace.
+
 ## Estructura
 
 ```
-index.html       Página principal
-css/styles.css   Estilos
-js/app.js        Lógica del punto de venta
+index.html        Punto de venta (uso interno)
+tienda.html       Tienda para clientes
+css/styles.css    Estilos del punto de venta
+css/tienda.css    Estilos de la tienda
+js/datos.js       Datos del negocio y catálogo de ejemplo (compartido)
+js/app.js         Lógica del punto de venta
+js/tienda.js      Lógica de la tienda y del pedido por WhatsApp
 ```
 
 ## Cómo abrirlo

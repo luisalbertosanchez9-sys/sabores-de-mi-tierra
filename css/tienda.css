@@ -1,0 +1,77 @@
+/* Tienda para clientes: portada tipo "enlace en bio", catálogo y pedido por WhatsApp */
+:root{color-scheme:light dark;
+--bg:light-dark(#f7efdc,#17130c);--card:light-dark(#fffdf6,#221c12);--ink:light-dark(#21180b,#f6ecd6);--mut:light-dark(#6d5d45,#b9a888);
+--line:light-dark(#e6d7b4,#3a301f);--maiz:#f2b705;--rojo:light-dark(#b3202a,#ef5a5f);--azul:light-dark(#1f3fa0,#8ea6ff);--wa:#1f8f4e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.05;margin:0}
+a{color:inherit}
+.vista{display:none;min-height:100vh}.vista.on{display:block}
+
+/* Portada */
+#inicio{max-width:520px;margin:auto;padding:40px 20px 48px;text-align:center}
+.logo{width:120px;height:120px;filter:drop-shadow(0 6px 14px rgb(0 0 0/.15))}
+#nombre{font-size:clamp(34px,9vw,46px);font-weight:800;color:var(--rojo);margin-top:14px}
+.ubic{display:flex;justify-content:center;align-items:center;gap:4px;color:var(--mut);margin:8px 0 0;font-weight:600}
+.ubic svg{width:18px;height:18px}
+.eslogan{margin:6px 0 0;font-size:18px}
+.horario{margin:4px 0 0;font-size:14px;color:var(--mut)}
+.redes{display:flex;justify-content:center;gap:14px;margin-top:14px}
+.redes a{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;color:var(--rojo)}
+.redes svg{width:28px;height:28px}
+.enlaces{display:grid;gap:14px;margin-top:28px}
+.enlace{position:relative;display:grid;gap:2px;place-items:center;text-decoration:none;background:var(--rojo);color:#fff;border-radius:16px;padding:18px 64px;min-height:84px;box-shadow:0 4px 0 rgb(0 0 0/.18);transition:transform .1s}
+.enlace:active{transform:translateY(3px);box-shadow:0 1px 0 rgb(0 0 0/.18)}
+.enlace b{font:800 22px "Baloo 2"}.enlace small{opacity:.9}
+.enlace .ico{position:absolute;left:18px;top:50%;translate:0 -50%;width:42px;height:42px}
+.enlace.fuerte{background:var(--maiz);color:#21180b}
+.enlace:focus-visible,.redes a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
+
+/* Barra superior de catálogo y pedido */
+.barra{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;background:var(--maiz);color:#21180b;padding:10px 12px}
+.barra h2{font-size:26px}
+.volver{width:44px;height:44px;display:grid;place-items:center;font:800 34px/1 "Nunito Sans";text-decoration:none}
+.cont{max-width:720px;margin:auto;padding:16px 16px 120px}
+input,textarea{font:16px "Nunito Sans";color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:12px;padding:10px 12px;min-height:44px;width:100%}
+.chips{display:flex;gap:6px;overflow-x:auto;margin:12px 0;padding-bottom:4px}
+.chip{flex:none;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:8px 14px;font:700 14px "Nunito Sans";cursor:pointer;min-height:44px}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cat{font:800 22px "Baloo 2";margin:18px 0 6px}
+.item{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.item b{display:block;font-size:17px;line-height:1.25}
+.item p{margin:2px 0 4px;font-size:14px;color:var(--mut)}
+.item .p{font-weight:800}
+.foto{position:relative;width:92px;height:92px;border-radius:14px;display:grid;place-items:center;font:800 36px "Baloo 2";color:#fff}
+.foto .mas,.qty{position:absolute;bottom:-8px;right:-6px}
+.mas{width:40px;height:40px;border-radius:50%;border:0;background:var(--card);color:var(--rojo);font:800 26px/1 "Nunito Sans";box-shadow:0 2px 8px rgb(0 0 0/.25);cursor:pointer}
+.qty{display:flex;align-items:center;background:var(--card);border-radius:99px;box-shadow:0 2px 8px rgb(0 0 0/.25)}
+.qty button{width:36px;height:40px;border:0;background:none;color:var(--rojo);font:800 22px "Nunito Sans";cursor:pointer}
+.qty b{color:var(--ink);min-width:16px;text-align:center;font-size:16px}
+.agot{opacity:.45}
+.flotante{position:fixed;left:16px;right:16px;bottom:16px;max-width:688px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--rojo);color:#fff;text-decoration:none;border-radius:16px;padding:14px 18px;font-weight:800;box-shadow:0 6px 18px rgb(0 0 0/.25)}
+.flotante span:first-child{background:rgb(255 255 255/.22);border-radius:8px;padding:2px 8px}
+
+/* Pedido */
+.linea{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line)}
+.linea .qty{position:static;box-shadow:none;border:2px solid var(--line)}
+.linea .t{font-weight:800;white-space:nowrap}
+.vacio{text-align:center;color:var(--mut);padding:24px 0}
+.form{display:grid;gap:12px;margin-top:16px}
+.form label{display:grid;gap:4px;font-weight:700;font-size:14px}
+fieldset{border:0;padding:0;margin:0}legend{font-weight:700;font-size:14px;margin-bottom:4px}
+.opc{display:flex;flex-wrap:wrap;gap:6px}
+.opc label{display:block}
+.opc input{position:absolute;opacity:0;width:1px;height:1px}
+.opc span{display:inline-grid;place-items:center;min-height:44px;padding:0 14px;border:2px solid var(--line);border-radius:12px;background:var(--card);font-weight:700;cursor:pointer}
+.opc input:checked+span{background:var(--azul);border-color:var(--azul);color:#fff}
+.opc input:focus-visible+span{outline:3px solid var(--azul);outline-offset:2px}
+.resumen{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 14px}
+.resumen div{display:flex;justify-content:space-between}
+.resumen .tot{font:800 26px "Baloo 2";margin-top:4px}
+.enviar{display:flex;justify-content:center;align-items:center;gap:10px;border:0;border-radius:14px;min-height:56px;background:var(--wa);color:#fff;font:800 18px "Nunito Sans";cursor:pointer}
+.enviar svg{width:22px;height:22px}
+.enviar:disabled{opacity:.45;cursor:not-allowed}
+.aviso{font-size:14px;color:var(--mut);text-align:center;margin:0}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%) translateY(200px);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:14px;font-weight:800;transition:transform .25s;z-index:9}
+.toast.show{transform:translateX(-50%) translateY(0)}
+@media(prefers-reduced-motion:reduce){.toast,.enlace{transition:none}}

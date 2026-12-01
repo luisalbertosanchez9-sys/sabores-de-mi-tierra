@@ -13,17 +13,12 @@ const hoy=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()
 const PAGOS=['Efectivo','Nequi','Daviplata','Tarjeta'];
 const COLS=['#f2b705','#b3202a','#1f3fa0','#e07a1f','#7a4b1e','#d94f70'];
 
-// Catálogo de ejemplo: [nombre, categoría, precio, inventario (null = sin límite)]
-const SEED=[
- ['Arepa de choclo con queso','Comidas',7000,40],['Empanada de pipián','Comidas',2500,80],['Tamal tolimense','Comidas',12000,25],
- ['Bandeja paisa','Comidas',28000,15],['Ajiaco santafereño','Comidas',22000,15],['Lechona (porción)','Comidas',16000,20],
- ['Buñuelo','Panadería',2000,60],['Pandebono','Panadería',2500,60],['Almojábana','Panadería',2500,50],
- ['Oblea con arequipe','Postres',5000,30],['Arroz con leche','Postres',6000,20],['Cocadas','Postres',3000,40],
- ['Aguapanela con queso','Bebidas',4000,null],['Tinto','Bebidas',2000,null],['Lulada','Bebidas',7000,30],['Avena helada','Bebidas',4500,30]];
+// El catálogo de ejemplo (SEED) vive en js/datos.js, compartido con la tienda.
+const SEED=window.SEED;
 
 let st;
 const load=()=>{try{st=JSON.parse(localStorage.getItem('sabores-v1'))}catch(e){}
- if(!st)st={prods:SEED.map((p,i)=>({id:'p'+i,n:p[0],c:p[1],p:p[2],s:p[3]})),ventas:[],nid:SEED.length}};
+ if(!st)st={prods:SEED.map((p,i)=>({id:'p'+i,n:p[0],c:p[1],p:p[2],s:p[3],d:p[4]||''})),ventas:[],nid:SEED.length}};
 const save=()=>{try{localStorage.setItem('sabores-v1',JSON.stringify(st))}catch(e){}};
 load();
 
