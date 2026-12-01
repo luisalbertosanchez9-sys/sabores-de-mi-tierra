@@ -7,7 +7,7 @@ window.NEGOCIO = {
   ubicacion: 'Colombia',
   // Número de WhatsApp con indicativo de país y sin espacios ni '+', ej. '573001234567'.
   // Mientras esté vacío, la tienda avisa que falta configurarlo.
-  whatsapp: '',
+  whatsapp: '573117564615',
   instagram: '',   // ej. 'https://instagram.com/tu_usuario'
   tiktok: '',      // ej. 'https://tiktok.com/@tu_usuario'
   horario: 'Tienda 100% virtual · Pedidos por WhatsApp · Envíos a domicilio',
