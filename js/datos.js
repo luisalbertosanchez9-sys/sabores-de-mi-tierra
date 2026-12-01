@@ -1,4 +1,4 @@
-// Datos compartidos entre el punto de venta (index.html) y la tienda de clientes (tienda.html).
+// Datos compartidos entre la tienda en línea (index.html) y la administración de ventas (admin.html).
 
 // ===== CAMBIA AQUÍ LOS DATOS DE TU NEGOCIO =====
 window.NEGOCIO = {
@@ -15,7 +15,7 @@ window.NEGOCIO = {
 };
 
 // Catálogo de ejemplo con productos de emprendimientos locales.
-// Precios y emprendimientos son de ejemplo: cámbialos en la pestaña Productos del punto de venta.
+// Precios y emprendimientos son de ejemplo: cámbialos en la pestaña Productos de admin.html.
 // Formato: [nombre, categoría, precio, inventario (null = sin límite), descripción, emprendimiento]
 window.SEED = [
  ['Café molido 250 g','Café y cacao',18000,20,'Café de origen, tostión media.','Por asignar'],
