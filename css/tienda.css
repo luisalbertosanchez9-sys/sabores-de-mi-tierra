@@ -56,6 +56,8 @@ input,textarea{font:16px "Nunito Sans";color:var(--ink);background:var(--card);b
 .linea{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line)}
 .linea .qty{position:static;box-shadow:none;border:2px solid var(--line)}
 .linea .t{font-weight:800;white-space:nowrap}
+.seguir{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:12px;min-height:52px;border:2px dashed var(--rojo);border-radius:12px;color:var(--rojo);font-weight:800;font-size:17px;text-decoration:none}
+.seguir span{font-size:24px;line-height:1}.seguir:hover{background:var(--card)}
 .vacio{text-align:center;color:var(--mut);padding:24px 0}
 .form{display:grid;gap:12px;margin-top:16px}
 .form label{display:grid;gap:4px;font-weight:700;font-size:14px}
