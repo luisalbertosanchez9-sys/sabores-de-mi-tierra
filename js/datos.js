@@ -10,8 +10,8 @@ window.NEGOCIO = {
   whatsapp: '',
   instagram: '',   // ej. 'https://instagram.com/tu_usuario'
   tiktok: '',      // ej. 'https://tiktok.com/@tu_usuario'
-  horario: 'Lunes a sábado, 7:00 a. m. a 8:00 p. m.',
-  domicilio: 4000  // costo del domicilio en pesos (0 si es gratis)
+  horario: 'Tienda 100% virtual · Pedidos por WhatsApp · Envíos a domicilio',
+  domicilio: 4000  // costo del envío en pesos (0 si es gratis)
 };
 
 // Catálogo de ejemplo con productos de emprendimientos locales.

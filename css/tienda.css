@@ -74,6 +74,11 @@ fieldset{border:0;padding:0;margin:0}legend{font-weight:700;font-size:14px;margi
 .enviar svg{width:22px;height:22px}
 .enviar:disabled{opacity:.45;cursor:not-allowed}
 .aviso{font-size:14px;color:var(--mut);text-align:center;margin:0}
+.carrito{position:fixed;top:10px;right:12px;z-index:8;width:52px;height:52px;display:grid;place-items:center;border-radius:50%;background:var(--maiz);color:var(--choco);box-shadow:0 4px 12px rgb(0 0 0/.25)}
+.carrito svg{width:28px;height:28px}
+.carrito .cnt{position:absolute;top:-4px;right:-4px;min-width:24px;height:24px;padding:0 6px;border-radius:99px;background:var(--precio);color:#fff;font:800 13px/24px "Nunito Sans";text-align:center}
+.carrito[hidden],.carrito .cnt[hidden]{display:none}
+.barra{padding-right:76px}
 .toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%) translateY(200px);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:14px;font-weight:800;transition:transform .25s;z-index:9}
 .toast.show{transform:translateX(-50%) translateY(0)}
 @media(prefers-reduced-motion:reduce){.toast,.enlace{transition:none}}
