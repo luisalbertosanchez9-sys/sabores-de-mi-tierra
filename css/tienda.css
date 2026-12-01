@@ -21,11 +21,10 @@ a{color:inherit}
 .redes a{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;color:var(--rojo)}
 .redes svg{width:28px;height:28px}
 .enlaces{display:grid;gap:14px;margin-top:28px}
-.enlace{position:relative;display:grid;gap:2px;place-items:center;text-decoration:none;background:var(--rojo);color:#fff;border-radius:16px;padding:18px 64px;min-height:84px;box-shadow:0 4px 0 rgb(0 0 0/.18);transition:transform .1s}
-.enlace:active{transform:translateY(3px);box-shadow:0 1px 0 rgb(0 0 0/.18)}
-.enlace b{font:800 22px "Baloo 2"}.enlace small{opacity:.9}
-.enlace .ico{position:absolute;left:18px;top:50%;translate:0 -50%;width:42px;height:42px}
-.enlace.fuerte{background:var(--azul);color:#fff}
+.enlace{position:relative;display:grid;gap:2px;place-items:center;text-decoration:none;background:var(--rojo);color:#fff;border-radius:12px;padding:16px 72px;min-height:84px;box-shadow:0 2px 6px rgb(74 38 20/.2);transition:transform .1s}
+.enlace:active{transform:scale(.98)}
+.enlace b{font:400 24px/1.2 "Nunito Sans"}.enlace small{font-size:16px;opacity:.9}
+.enlace .ico{position:absolute;left:20px;top:50%;translate:0 -50%;width:52px;height:52px}
 .enlace:focus-visible,.redes a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
 
 /* Barra superior de catálogo y pedido */

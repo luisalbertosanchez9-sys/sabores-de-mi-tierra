@@ -39,6 +39,8 @@ const ICON={
 const redes=[['tiktok',N.tiktok,'TikTok'],['instagram',N.instagram,'Instagram'],['whatsapp',N.whatsapp&&wa(),'WhatsApp']].filter(r=>r[1]);
 $('#redes').innerHTML=redes.map(([k,u,t])=>`<a href="${esc(u)}" target="_blank" rel="noopener" aria-label="${t}"><svg viewBox="0 0 24 24">${ICON[k]}</svg></a>`).join('');
 $('#btnChat').href=N.whatsapp?wa('Hola, '+N.nombre+'. Quisiera hacer una consulta.'):'#';
+// ¡Haz tu pedido!: si ya hay productos en el carrito, va directo al carrito; si no, al catálogo.
+$('#btnPedido').addEventListener('click',e=>{if(unidades()){e.preventDefault();location.hash='pedido'}});
 $('#btnChat').addEventListener('click',e=>{if(!N.whatsapp){e.preventDefault();toast('Falta configurar el número de WhatsApp')}});
 
 // ---------- Catálogo ----------
