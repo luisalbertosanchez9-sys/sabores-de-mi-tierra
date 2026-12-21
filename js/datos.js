@@ -16,8 +16,8 @@ window.NEGOCIO = {
   url: 'https://luisalbertosanchez9-sys.github.io/sabores-de-mi-tierra/',
   // Datos para que el cliente pague. Déjalos vacíos ('') si no quieres mostrarlos.
   breb: '',        // llave Bre-B, ej. '@saboresdemitierra' o un número de celular
-  nequi: '',       // número de Nequi, ej. '3117564615'
-  bancolombia: '', // cuenta Bancolombia, ej. 'Ahorros 123-456789-01'
+  nequi: '3117564615',       // número de Nequi, ej. '3117564615'
+  bancolombia: '02476029522', // cuenta Bancolombia, ej. 'Ahorros 123-456789-01'
   titular: ''      // a nombre de quién están las cuentas
 };
 
