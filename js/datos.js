@@ -32,13 +32,13 @@ window.EMPRENDIMIENTOS = {
   'Manjares de Granada': { texto: 'Galletas artesanales hechas en Granada.' },
   'Mieles de la Monarquía': { texto: 'Miel de abeja, polen, propóleo y bálsamo labial de la vereda Concordia, El Peñol (Antioquia).' },
   'Zacatín': { texto: 'Hidromiel, aperitivo artesanal de miel y fruta.' },
-  'Tejipaz': { texto: 'Fruta deshidratada Aromáticas del Campo: elaborada a partir de fruta fresca, sin saborizantes ni preservativos.' },
+  'Tejipaz': { texto: 'Panela agroecológica y orgánica de Granada, y fruta deshidratada Aromáticas del Campo, elaborada a partir de fruta fresca, sin saborizantes ni preservativos.' },
   'Robmary & Co': { texto: 'Productos integrales elaborados artesanalmente, como la granola en barra de maní y ajonjolí.' }
 };
 
 // Versión del catálogo. Súbela (v4, v5…) cada vez que cambies la lista de abajo,
 // para que la tienda y la administración dejen de usar la lista vieja guardada en el navegador.
-window.VERSION_CATALOGO = 'v21';
+window.VERSION_CATALOGO = 'v22';
 
 // Catálogo real (documento "emprendimiento actualizado" + fotos del 21 de diciembre).
 // Formato: [nombre, categoría, precio, inventario (null = sin límite), descripción, emprendimiento, foto, unidad]
@@ -71,8 +71,8 @@ window.SEED = [
  // ----- Panela -----
  ['Panela en bloques pequeños (960 g)','Panela',7000,null,'Disfruta nuestra panela tradicional de Granada en bloques pequeños, ideales para porciones. Ingredientes: jugo de caña deshidratado.','Paneleros de Granada','img/productos/panela-granada.jpg','por paquete (960 g)'],
  ['Panela en bloque x 2 (960 g)','Panela',5500,null,'Disfruta nuestra panela tradicional de Granada. Ingredientes: jugo de caña deshidratado.','Paneleros de Granada','img/productos/panela-bloque-x2.jpg','por 2 unidades (960 g)'],
- ['Panela pulverizada x 500 g','Panela',8000,null,'Disfruta nuestra panela pulverizada, fácil de disolver en tus bebidas.','','img/productos/panela-pulverizada.jpg','por 500 g'],
- ['Panela pulverizada x 900 g','Panela',10000,null,'Disfruta nuestra panela pulverizada, fácil de disolver en tus bebidas.','','img/productos/panela-pulverizada.jpg','por 900 g'],
+ ['Panela pulverizada agroecológica x 500 g','Panela',8000,null,'Disfruta panela pulverizada agroecológica de Granada y otros municipios de Antioquia, fácil de disolver en tus bebidas.','Tejipaz','img/productos/panela-pulverizada-500.jpg','por 500 g'],
+ ['Panela pulverizada orgánica x 900 g','Panela',10000,null,'Disfruta panela pulverizada orgánica de Granada, Antioquia, fácil de disolver en tus bebidas.','Tejipaz','img/productos/panela-pulverizada-900.jpg','por 900 g'],
  // ----- Huevos -----
  ['Huevos de campo x 30','Huevos',17000,null,'Disfruta huevos frescos de campo, en bandeja de 30.','','img/productos/huevos.jpg','por 30 unidades'],
  // ----- Especias -----
