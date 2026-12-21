@@ -105,11 +105,11 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-shar
  window.open('https://wa.me/?text='+encodeURIComponent(txt+'\n'+url),'_blank')});
 
 // ---------- Datos de pago (Bre-B, Nequi, Daviplata) ----------
-const cuentas=()=>[['Llave Bre-B',N.breb],['Nequi',N.nequi],['Bancolombia',N.bancolombia]].filter(c=>c[1]);
+const cuentas=()=>[['Llave Bre-B',N.breb,''],['Nequi',N.nequi,N.nequiTitular],['Bancolombia',N.bancolombia,N.bancolombiaTitular,N.bancolombiaTipo]].filter(c=>c[1]);
 function renderPago(){const box=$('#pagoInfo');const sel=document.querySelector('input[name=pago]:checked')?.value;
  let cs=cuentas();if(sel==='Nequi')cs=cs.filter(c=>c[0]!=='Bancolombia');if(sel==='Bancolombia')cs=cs.filter(c=>c[0]!=='Nequi');
  if(!sel||sel==='Contra entrega'||!cs.length){box.hidden=true;return}
- box.hidden=false;box.innerHTML=`<b>Datos para tu pago</b>${cs.map(([k,v])=>`<div class="cta"><span>${k}: <strong>${esc(v)}</strong></span><button type="button" class="copiar" data-copiar="${esc(v)}">Copiar</button></div>`).join('')}${N.titular?`<small>A nombre de ${esc(N.titular)}</small>`:''}<small>Paga el total y envía el comprobante por WhatsApp junto con tu pedido.</small>`}
+ box.hidden=false;box.innerHTML=`<b>Datos para tu pago</b>${cs.map(([k,v,t,tipo])=>`<div class="cta"><span>${k}${tipo?' ('+esc(tipo.toLowerCase())+')':''}: <strong>${esc(v)}</strong>${t?`<small class="tit">A nombre de ${esc(t)}</small>`:''}</span><button type="button" class="copiar" data-copiar="${esc(v)}">Copiar</button></div>`).join('')}${N.titular?`<small>A nombre de ${esc(N.titular)}</small>`:''}<small>Paga el total y envía el comprobante por WhatsApp junto con tu pedido.</small>`}
 $('#pagos').addEventListener('change',renderPago);
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-copiar]');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.copiar);toast('Copiado: '+b.dataset.copiar)}catch(err){toast(b.dataset.copiar)}});
 

@@ -18,7 +18,10 @@ window.NEGOCIO = {
   breb: '',        // llave Bre-B, ej. '@saboresdemitierra' o un número de celular
   nequi: '3117564615',       // número de Nequi, ej. '3117564615'
   bancolombia: '02476029522', // cuenta Bancolombia, ej. 'Ahorros 123-456789-01'
-  titular: ''      // a nombre de quién están las cuentas
+  nequiTitular: 'Laura Idarraga',          // a nombre de quién está el Nequi
+  bancolombiaTipo: 'Ahorros',              // Ahorros o Corriente
+  bancolombiaTitular: 'Katerine Idarraga', // a nombre de quién está la cuenta Bancolombia
+  titular: ''      // (opcional) titular común de todas las cuentas
 };
 
 // Historia corta de cada emprendimiento (sección "Nuestros emprendimientos").

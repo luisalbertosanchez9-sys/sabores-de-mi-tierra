@@ -142,3 +142,5 @@ fieldset{border:0;padding:0;margin:0}legend{font-weight:700;font-size:14px;margi
 .instalar[hidden]{display:none}
 
 .envnota{display:block;margin-top:6px;color:var(--mut);font-size:13px}
+
+.pagoinfo .tit{display:block;font-size:13px}
