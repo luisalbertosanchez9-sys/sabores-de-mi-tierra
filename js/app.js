@@ -1,5 +1,5 @@
 // Sabores de mi Tierra - lógica del punto de venta.
-// Los datos (productos y ventas) se guardan en localStorage bajo la clave 'sabores-v2'.
+// Los datos (productos y ventas) se guardan en localStorage bajo la clave 'sabores-' + VERSION_CATALOGO (js/datos.js).
 
 // Etiquetas para las tablas apiladas en móvil
 new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true});
@@ -17,16 +17,19 @@ const COLS=['#6b3a1f','#3f6b2a','#c98a2b','#9c2a1c','#8a5a2b','#5e7d3a'];
 const SEED=window.SEED;
 
 let st;
-const load=()=>{try{st=JSON.parse(localStorage.getItem('sabores-v2'))}catch(e){}
- if(!st)st={prods:SEED.map((p,i)=>({id:'p'+i,n:p[0],c:p[1],p:p[2],s:p[3],d:p[4]||'',e:p[5]||''})),ventas:[],nid:SEED.length}};
-const save=()=>{try{localStorage.setItem('sabores-v2',JSON.stringify(st))}catch(e){}};
+const V=window.VERSION_CATALOGO||'v2';
+// Las ventas registradas con el catálogo anterior se conservan al cambiar de versión.
+const ventasViejas=()=>{const n=parseInt(V.slice(1));for(let k=n-1;k>=2;k--){try{const o=JSON.parse(localStorage.getItem('sabores-v'+k));if(o)return o.ventas||[]}catch(e){}}return[]};
+const load=()=>{try{st=JSON.parse(localStorage.getItem('sabores-'+V))}catch(e){}
+ if(!st)st={prods:SEED.map((p,i)=>({id:'p'+i,n:p[0],c:p[1],p:p[2],s:p[3],d:p[4]||'',e:p[5]||'',i:p[6]||''})),ventas:ventasViejas(),nid:SEED.length}};
+const save=()=>{try{localStorage.setItem('sabores-'+V,JSON.stringify(st))}catch(e){}};
 load();
 
 let cart={},cat='Todas',pago='Efectivo';
 const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('show'),2200)};
 const cats=()=>[...new Set(st.prods.map(p=>p.c))];
 const col=c=>COLS[cats().indexOf(c)%COLS.length];
-const pic=(p)=>{const c=col(p.c),ch=esc(p.n.trim()[0]||'?');
+const pic=(p)=>{if(p.i)return `<img class="pimg" src="${esc(p.i)}" alt="">`;const c=col(p.c),ch=esc(p.n.trim()[0]||'?');
  return `<svg viewBox="0 0 160 70" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><ellipse cx="80" cy="60" rx="52" ry="7" fill="currentColor" opacity=".08"/><ellipse cx="80" cy="44" rx="50" ry="16" fill="${c}" opacity=".25"/><ellipse cx="80" cy="38" rx="44" ry="20" fill="${c}"/><ellipse cx="72" cy="30" rx="20" ry="6" fill="#fff" opacity=".28"/><text x="80" y="46" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="24" fill="#fff">${ch}</text></svg>`};
 const enCart=id=>cart[id]||0;
 const disp=p=>p.s==null?Infinity:p.s-enCart(p.id);

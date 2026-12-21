@@ -9,16 +9,18 @@ const PAGOS=['Nequi','Daviplata','Transferencia bancaria','Contra entrega'];
 
 // Productos: si el punto de venta ya los editó en este navegador, se usan esos; si no, el catálogo de ejemplo.
 let prods;
-try{prods=JSON.parse(localStorage.getItem('sabores-v2'))?.prods}catch(e){}
-if(!prods)prods=window.SEED.map((p,i)=>({id:'p'+i,n:p[0],c:p[1],p:p[2],s:p[3],d:p[4]||'',e:p[5]||''}));
+const V=window.VERSION_CATALOGO||'v2';
+try{prods=JSON.parse(localStorage.getItem('sabores-'+V))?.prods}catch(e){}
+if(!prods)prods=window.SEED.map((p,i)=>({id:'p'+i,n:p[0],c:p[1],p:p[2],s:p[3],d:p[4]||'',e:p[5]||'',i:p[6]||''}));
+const foto=p=>p.i||(window.SEED.find(s=>s[0]===p.n)||[])[6]||'';
 const desc=p=>p.d||(window.SEED.find(s=>s[0]===p.n)||[])[4]||'';
 const cats=[...new Set(prods.map(p=>p.c))];
 const col=c=>COLS[cats.indexOf(c)%COLS.length];
 
 let cart={};
-try{cart=JSON.parse(localStorage.getItem('sabores-carrito'))||{}}catch(e){}
+try{cart=JSON.parse(localStorage.getItem('sabores-carrito-'+V))||{}}catch(e){}
 for(const id in cart)if(!prods.some(p=>p.id===id))delete cart[id];
-const guardar=()=>{try{localStorage.setItem('sabores-carrito',JSON.stringify(cart))}catch(e){}};
+const guardar=()=>{try{localStorage.setItem('sabores-carrito-'+V,JSON.stringify(cart))}catch(e){}};
 const cant=id=>cart[id]||0;
 const libre=p=>p.s==null?Infinity:p.s-cant(p.id);
 const subtotal=()=>Object.entries(cart).reduce((a,[id,q])=>a+(prods.find(p=>p.id===id)?.p||0)*q,0);
@@ -51,7 +53,7 @@ function renderCatalogo(){
  $('#cats').innerHTML=['Todas',...cats].map(c=>`<button class="chip${c===cat?' on':''}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
  const q=$('#q').value.trim().toLowerCase();
  const grupos=(cat==='Todas'?cats:[cat]).map(c=>[c,prods.filter(p=>p.c===c&&p.n.toLowerCase().includes(q))]).filter(g=>g[1].length);
- $('#lista').innerHTML=grupos.length?grupos.map(([c,ps])=>`<h3 class="cat">${esc(c)}</h3>`+ps.map(p=>`<div class="item${p.s!=null&&p.s<=0?' agot':''}"><div><b>${esc(p.n)}</b>${p.e&&p.e!=='Por asignar'?`<small class="emp">${esc(p.e)}</small>`:''}<p>${esc(desc(p))}</p><span class="p">${cop(p.p)}</span>${p.s!=null&&p.s<=0?' · Agotado':''}</div><div class="foto" style="background:${col(p.c)}">${esc(p.n.trim()[0]||'?')}${controles(p)}</div></div>`).join('')).join(''):'<p class="vacio">No encontramos ese producto.</p>';
+ $('#lista').innerHTML=grupos.length?grupos.map(([c,ps])=>`<h3 class="cat">${esc(c)}</h3>`+ps.map(p=>`<div class="item${p.s!=null&&p.s<=0?' agot':''}"><div><b>${esc(p.n)}</b>${p.e&&p.e!=='Por asignar'?`<small class="emp">${esc(p.e)}</small>`:''}<p>${esc(desc(p))}</p><span class="p">${cop(p.p)}</span>${p.s!=null&&p.s<=0?' · Agotado':''}</div>${foto(p)?`<div class="foto img"><img src="${esc(foto(p))}" alt="${esc(p.n)}" loading="lazy">${controles(p)}</div>`:`<div class="foto" style="background:${col(p.c)}">${esc(p.n.trim()[0]||'?')}${controles(p)}</div>`}</div>`).join('')).join(''):'<p class="vacio">No encontramos ese producto.</p>';
  contador();const u=unidades();$('#flotante').hidden=!u;$('#fCant').textContent=u;$('#fTot').textContent=cop(subtotal())}
 function cambiar(id,d){const p=prods.find(x=>x.id===id);if(!p)return;if(d>0&&libre(p)<=0){toast('No hay más unidades de '+p.n);return}
  cart[id]=cant(id)+d;if(cart[id]<=0)delete cart[id];guardar();renderCatalogo();renderPedido();if(d>0)toast('Agregado al carrito: '+p.n)}

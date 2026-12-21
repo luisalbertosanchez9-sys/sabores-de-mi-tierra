@@ -83,3 +83,7 @@ fieldset{border:0;padding:0;margin:0}legend{font-weight:700;font-size:14px;margi
 .toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%) translateY(200px);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:14px;font-weight:800;transition:transform .25s;z-index:9}
 .toast.show{transform:translateX(-50%) translateY(0)}
 @media(prefers-reduced-motion:reduce){.toast,.enlace{transition:none}}
+
+/* Fotos de productos */
+.foto.img{background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+.foto.img img{width:100%;height:100%;object-fit:cover;border-radius:14px;display:block}
