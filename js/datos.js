@@ -16,7 +16,7 @@ window.NEGOCIO = {
 
 // Versión del catálogo. Súbela (v4, v5…) cada vez que cambies la lista de abajo,
 // para que la tienda y la administración dejen de usar la lista vieja guardada en el navegador.
-window.VERSION_CATALOGO = 'v6';
+window.VERSION_CATALOGO = 'v7';
 
 // Catálogo real (documento "emprendimiento actualizado" + fotos del 21 de diciembre).
 // Formato: [nombre, categoría, precio, inventario (null = sin límite), descripción, emprendimiento, foto]
@@ -43,11 +43,11 @@ window.SEED = [
  ['Fruta deshidratada 480 g','Fruta deshidratada',70000,null,'','',''],
  // ----- Galletas y granola -----
  ['Galletas multicereal de café x 5','Galletas y granola',14000,null,'Galletas artesanales.','Manjares de Granada','img/productos/galletas-manjares.jpg'],
- ['Barra de granola 90 g','Galletas y granola',8000,null,'','',''],
+ ['Barra de granola 90 g','Galletas y granola',8000,null,'Turrón de maní y ajonjolí, elaborado artesanalmente.','Robmary & Co','img/productos/barra-granola.jpg'],
  // ----- Panela -----
- ['Panela en par 960 g (x2)','Panela',5500,null,'Par de panelas tradicionales.','',''],
- ['Panela pulverizada 500 g','Panela',8000,null,'Panela en polvo.','',''],
- ['Panela pulverizada 900 g','Panela',10000,null,'Panela en polvo.','',''],
+ ['Panela en par 960 g (x2)','Panela',5500,null,'Panela tradicional de Granada. Ingredientes: jugo de caña deshidratado.','Paneleros de Granada','img/productos/panela-granada.jpg'],
+ ['Panela pulverizada 500 g','Panela',8000,null,'Panela en polvo.','','img/productos/panela-pulverizada.jpg'],
+ ['Panela pulverizada 900 g','Panela',10000,null,'Panela en polvo.','','img/productos/panela-pulverizada.jpg'],
  // ----- Huevos -----
  ['Huevos de campo x 30','Huevos',17000,null,'Canasta de 30 huevos frescos de campo.','',''],
  // ----- Especias -----
