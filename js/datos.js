@@ -11,12 +11,33 @@ window.NEGOCIO = {
   instagram: '',   // ej. 'https://instagram.com/tu_usuario'
   tiktok: '',      // ej. 'https://tiktok.com/@tu_usuario'
   horario: 'Tienda 100% virtual · Pedidos por WhatsApp · Envíos a domicilio',
-  domicilio: 4000  // costo del envío en pesos (0 si es gratis)
+  domicilio: 4000, // costo del envío en pesos (0 si es gratis)
+  // Dirección pública de la tienda (se usa al compartir productos y en Google).
+  url: 'https://luisalbertosanchez9-sys.github.io/sabores-de-mi-tierra/',
+  // Datos para que el cliente pague. Déjalos vacíos ('') si no quieres mostrarlos.
+  breb: '',        // llave Bre-B, ej. '@saboresdemitierra' o un número de celular
+  nequi: '',       // número de Nequi, ej. '3117564615'
+  daviplata: '',   // número de Daviplata
+  titular: ''      // a nombre de quién están las cuentas
+};
+
+// Historia corta de cada emprendimiento (sección "Nuestros emprendimientos").
+// El nombre debe ser igual al que aparece en los productos.
+window.EMPRENDIMIENTOS = {
+  'Canaway': { texto: 'Café especial tipo exportación de la Finca La Esmeralda, vereda El Edén, Granada (Antioquia). También hacen chips crujientes y vino artesanal.', instagram: 'https://instagram.com/productos.canaway' },
+  'Amusic': { texto: 'Productores del café especial Arraiga, de proceso lavado.' },
+  'Paneleros de Granada': { texto: 'Panela tradicional de Granada, hecha con jugo de caña.' },
+  'Dulce Bendición JYC': { texto: 'Chocolates rellenos de fruta: uchuva y piña, en chocolate blanco o negro.' },
+  'Blanquiados del Campo': { texto: 'Blanqueados, el dulce tradicional del campo.' },
+  'Manjares de Granada': { texto: 'Galletas artesanales hechas en Granada.' },
+  'Mieles de la Monarquía': { texto: 'Miel de abeja, polen, propóleo y bálsamo labial de la vereda Concordia, El Peñol (Antioquia).' },
+  'Zacatín': { texto: 'Hidromiel, aperitivo artesanal de miel y fruta.' },
+  'Robmary & Co': { texto: 'Productos integrales elaborados artesanalmente, como la granola en barra de maní y ajonjolí.' }
 };
 
 // Versión del catálogo. Súbela (v4, v5…) cada vez que cambies la lista de abajo,
 // para que la tienda y la administración dejen de usar la lista vieja guardada en el navegador.
-window.VERSION_CATALOGO = 'v12';
+window.VERSION_CATALOGO = 'v14';
 
 // Catálogo real (documento "emprendimiento actualizado" + fotos del 21 de diciembre).
 // Formato: [nombre, categoría, precio, inventario (null = sin límite), descripción, emprendimiento, foto, unidad]
@@ -48,7 +69,7 @@ window.SEED = [
  ['Barra de granola de maní y ajonjolí x 90 g','Galletas y granola',8000,null,'Disfruta un turrón de maní y ajonjolí elaborado artesanalmente.','Robmary & Co','img/productos/barra-granola.jpg','por 90 g'],
  // ----- Panela -----
  ['Panela en bloques pequeños (960 g)','Panela',7000,null,'Disfruta nuestra panela tradicional de Granada en bloques pequeños, ideales para porciones. Ingredientes: jugo de caña deshidratado.','Paneleros de Granada','img/productos/panela-granada.jpg','por paquete (960 g)'],
- ['Panela en bloque x 2 (960 g)','Panela',5500,null,'Disfruta nuestra panela tradicional de Granada. Ingredientes: jugo de caña deshidratado.','Paneleros de Granada','','por 2 unidades (960 g)'],
+ ['Panela en bloque x 2 (960 g)','Panela',5500,null,'Disfruta nuestra panela tradicional de Granada. Ingredientes: jugo de caña deshidratado.','Paneleros de Granada','img/productos/panela-bloque-x2.jpg','por 2 unidades (960 g)'],
  ['Panela pulverizada x 500 g','Panela',8000,null,'Disfruta nuestra panela pulverizada, fácil de disolver en tus bebidas.','','img/productos/panela-pulverizada.jpg','por 500 g'],
  ['Panela pulverizada x 900 g','Panela',10000,null,'Disfruta nuestra panela pulverizada, fácil de disolver en tus bebidas.','','img/productos/panela-pulverizada.jpg','por 900 g'],
  // ----- Huevos -----
@@ -62,12 +83,12 @@ window.SEED = [
  // ----- Vinos -----
  ['Vino Canaway grande','Vinos',40000,null,'Disfruta el vino artesanal Canaway.','Canaway','','por botella'],
  ['Vino Canaway pequeño','Vinos',20000,null,'Disfruta el vino artesanal Canaway.','Canaway','','por botella'],
- ['Vino hidromiel x 750 ml','Vinos',45000,null,'Disfruta un vino artesanal de miel.','','','por 750 ml'],
+ ['Hidromiel Zacatín x 750 ml','Vinos',45000,null,'Disfruta un aperitivo artesanal de miel y fruta.','Zacatín','img/productos/hidromiel-zacatin.jpg','por 750 ml'],
  // ----- Miel y colmena -----
- ['Miel x 280 g','Miel y colmena',20000,null,'Disfruta miel de abejas natural.','','','por 280 g'],
- ['Miel x 500 g','Miel y colmena',34000,null,'Disfruta miel de abejas natural.','','','por 500 g'],
- ['Miel de angelita (gotero)','Miel y colmena',12000,null,'Disfruta miel de abeja angelita, en práctico gotero.','','','por 1 gotero'],
- ['Polen x 250 g','Miel y colmena',25000,null,'Disfruta polen de abejas.','','','por 250 g'],
- ['Propóleo x 25 ml','Miel y colmena',20000,null,'Disfruta propóleo de abejas.','','','por 25 ml'],
- ['Bálsamo labial','Miel y colmena',12000,null,'Cuida tus labios con este bálsamo.','','','por 1 unidad']
+ ['Miel x 280 g','Miel y colmena',20000,null,'Disfruta miel de abejas Apis mellifera, natural, de Granada, Antioquia.','Mieles de la Monarquía','img/productos/miel-280.jpg','por 280 g'],
+ ['Miel x 500 g','Miel y colmena',34000,null,'Disfruta miel de abejas Apis mellifera, natural, en frasco de vidrio.','Mieles de la Monarquía','img/productos/miel-500.jpg','por 500 g'],
+ ['Miel de angelita x 10 ml (gotero)','Miel y colmena',12000,null,'Disfruta miel de abeja angelita (Tetragonisca angustula), en práctico gotero.','','img/productos/miel-angelita.jpg','por 10 ml'],
+ ['Polen x 250 g','Miel y colmena',25000,null,'Disfruta polen de abejas, en práctico envase dosificador.','Mieles de la Monarquía','img/productos/polen.jpg','por 250 g'],
+ ['Propóleo x 25 ml','Miel y colmena',20000,null,'Disfruta propóleo de abejas, en frasco gotero.','Mieles de la Monarquía','img/productos/propoleo.jpg','por 25 ml'],
+ ['Bálsamo labial x 5 g','Miel y colmena',12000,null,'Cuida tus labios con este bálsamo de la colmena. Solo para uso externo.','Mieles de la Monarquía','img/productos/balsamo-labial.jpg','por 5 g']
 ];

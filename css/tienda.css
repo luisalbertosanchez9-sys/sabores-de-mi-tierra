@@ -88,3 +88,55 @@ fieldset{border:0;padding:0;margin:0}legend{font-weight:700;font-size:14px;margi
 /* Fotos de productos */
 .foto.img{background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
 .foto.img img{width:100%;height:100%;object-fit:cover;border-radius:14px;display:block}
+
+/* Producto clicable */
+.info[data-f],.foto[data-f],.foto img[data-f]{cursor:pointer}
+.info[data-f]:focus-visible{outline:3px solid var(--azul);outline-offset:3px;border-radius:8px}
+
+/* Ficha de producto */
+.ficha{width:min(560px,100%);max-height:min(92vh,900px);margin:auto auto 0;padding:0;border:0;border-radius:22px 22px 0 0;background:var(--card);color:var(--ink);overflow:auto}
+@media(min-width:600px){.ficha{margin:auto;border-radius:22px}}
+.ficha::backdrop{background:rgb(30 15 5/.6)}
+.ficha .cerrar{position:sticky;top:10px;float:right;margin:10px 10px -54px 0;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:rgb(255 255 255/.92);color:#3b2314;font:800 20px "Nunito Sans";cursor:pointer;box-shadow:0 2px 8px rgb(0 0 0/.25)}
+.fimg{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;background:#fff}
+.fimg.letra{display:grid;place-items:center;font:800 120px "Baloo 2";color:#fff;aspect-ratio:16/9}
+.fbody{padding:18px 20px 24px;display:grid;gap:6px}
+.fcat{font-size:13px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:1px}
+.fbody h2{font-size:28px;color:var(--ink)}
+.femp{font-weight:800;color:var(--rojo);text-decoration:none;font-size:15px}
+.fdesc{margin:4px 0;color:var(--mut);font-size:16px}
+.fprecio{font:800 30px "Baloo 2";color:var(--precio);display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.fprecio small{font:600 15px "Nunito Sans";color:var(--mut)}
+.pconf{margin:4px 0;font-weight:800;color:var(--precio)}
+.fadd,.fshare,.fver{display:flex;justify-content:center;align-items:center;gap:8px;min-height:52px;border-radius:14px;font:800 17px "Nunito Sans";cursor:pointer;text-decoration:none}
+.fadd{border:0;background:var(--rojo);color:#fff;margin-top:6px}
+.fshare{border:2px solid var(--line);background:transparent;color:var(--ink);margin-top:4px}
+.fshare svg{width:22px;height:22px}
+.fqty{display:flex;gap:10px;align-items:center;margin-top:6px}
+.fqty .qty{position:static;border:2px solid var(--line);box-shadow:none}
+.fver{flex:1;background:var(--rojo);color:#fff}
+
+/* Datos de pago */
+.pagoinfo{display:grid;gap:8px;background:var(--card);border:2px solid var(--azul);border-radius:14px;padding:12px 14px}
+.pagoinfo[hidden]{display:none}
+.pagoinfo .cta{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.pagoinfo small{color:var(--mut)}
+.copiar{min-height:40px;padding:0 14px;border-radius:10px;border:0;background:var(--azul);color:#fff;font:800 14px "Nunito Sans";cursor:pointer}
+
+/* Emprendimientos */
+.intro{color:var(--mut);margin:0 0 14px}
+.emp-card{background:var(--card);border:2px solid var(--line);border-radius:18px;overflow:hidden;margin-bottom:16px}
+.emp-fotos{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:2px;background:var(--line)}
+.emp-fotos img{width:100%;height:150px;object-fit:cover;display:block;background:#fff}
+.emp-body{padding:14px 16px 16px}
+.emp-body h3{font:800 24px "Baloo 2";margin:0;color:var(--rojo)}
+.emp-body p{margin:4px 0}
+.emp-prods{font-size:14px;color:var(--mut)}
+.emp-acc{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.emp-ver,.emp-acc a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;font:800 15px "Nunito Sans";text-decoration:none;cursor:pointer}
+.emp-ver{border:0;background:var(--rojo);color:#fff}
+.emp-acc a{border:2px solid var(--line);color:var(--ink)}
+
+/* Botón instalar */
+.instalar{margin-top:16px;min-height:48px;width:100%;border:2px dashed var(--rojo);border-radius:12px;background:transparent;color:var(--rojo);font:800 16px "Nunito Sans";cursor:pointer}
+.instalar[hidden]{display:none}

@@ -1,0 +1,80 @@
+# Sabores de mi Tierra
+
+> Tienda virtual de productos de emprendimientos de Granada, Antioquia, Colombia. Los pedidos se hacen desde la página y se envían por WhatsApp (+573117564615), con envío a domicilio.
+
+Tienda: https://luisalbertosanchez9-sys.github.io/sabores-de-mi-tierra/
+
+## Productos (precios en pesos colombianos)
+
+### Café
+- Café Canaway lavado x 250 g: $32.000 (por 250 g) · Canaway. Disfruta nuestro café Canaway de proceso lavado. Café especial tipo exportación de la Finca La Esmeralda, vereda El Edén, Granada. En grano o molido.
+- Café Canaway lavado x 500 g: $46.000 (por 500 g) · Canaway. Disfruta nuestro café Canaway de proceso lavado. Café especial tipo exportación de la Finca La Esmeralda, vereda El Edén, Granada. En grano o molido.
+- Café Canaway honey x 250 g: $32.000 (por 250 g) · Canaway. Disfruta nuestro café Canaway de proceso honey. Café especial tipo exportación de la Finca La Esmeralda, vereda El Edén, Granada. En grano o molido.
+- Café Canaway honey x 500 g: $60.000 (por 500 g) · Canaway. Disfruta nuestro café Canaway de proceso honey. Café especial tipo exportación de la Finca La Esmeralda, vereda El Edén, Granada. En grano o molido.
+- Café Arraiga lavado x 125 g: $20.000 (por 125 g) · Amusic. Disfruta el café especial Arraiga, de proceso lavado.
+- Café Arraiga lavado x 250 g: $32.000 (por 250 g) · Amusic. Disfruta el café especial Arraiga, de proceso lavado.
+- Café Arraiga lavado x 500 g: $60.000 (por 500 g) · Amusic. Disfruta el café especial Arraiga, de proceso lavado.
+
+### Chocolates y dulces
+- Chocolates rellenos de uchuva o piña: $10.000 (por cajita) · Dulce Bendición JYC. Disfruta chocolates rellenos de uchuva o piña, en chocolate blanco o negro. Indica sabor y chocolate en las notas del pedido.
+- Chocolate en bola 100% cacao: $10.000 (por paquete). Disfruta un chocolate caliente natural, hecho con cacao puro.
+- Chocolate en bola con clavos y canela: $10.000 (por paquete). Disfruta un chocolate caliente con el sabor de los clavos y la canela.
+- Blanqueado individual: $4.000 (por 1 unidad) · Blanquiados del Campo. Disfruta nuestro dulce tradicional del campo.
+- Blanqueados en caja: $5.000 (por caja) · Blanquiados del Campo. Disfruta nuestro dulce tradicional del campo, en caja.
+
+### Fruta deshidratada
+- Fruta deshidratada x 40 g: $12.000 (por 40 g). Disfruta fruta deshidratada, un pasabocas natural.
+- Fruta deshidratada x 120 g: $24.000 (por 120 g). Disfruta fruta deshidratada, un pasabocas natural.
+- Fruta deshidratada x 240 g: $42.000 (por 240 g). Disfruta fruta deshidratada, un pasabocas natural.
+- Fruta deshidratada x 480 g: $70.000 (por 480 g). Disfruta fruta deshidratada, un pasabocas natural.
+
+### Galletas y granola
+- Galletas multicereal de café x 5: $14.000 (por 5 unidades) · Manjares de Granada. Disfruta galletas artesanales multicereal con café.
+- Barra de granola de maní y ajonjolí x 90 g: $8.000 (por 90 g) · Robmary & Co. Disfruta un turrón de maní y ajonjolí elaborado artesanalmente.
+
+### Panela
+- Panela en bloques pequeños (960 g): $7.000 (por paquete (960 g)) · Paneleros de Granada. Disfruta nuestra panela tradicional de Granada en bloques pequeños, ideales para porciones. Ingredientes: jugo de caña deshidratado.
+- Panela en bloque x 2 (960 g): $5.500 (por 2 unidades (960 g)) · Paneleros de Granada. Disfruta nuestra panela tradicional de Granada. Ingredientes: jugo de caña deshidratado.
+- Panela pulverizada x 500 g: $8.000 (por 500 g). Disfruta nuestra panela pulverizada, fácil de disolver en tus bebidas.
+- Panela pulverizada x 900 g: $10.000 (por 900 g). Disfruta nuestra panela pulverizada, fácil de disolver en tus bebidas.
+
+### Huevos
+- Huevos de campo x 30: $17.000 (por 30 unidades). Disfruta huevos frescos de campo.
+
+### Especias
+- Cúrcuma x 90 g: $12.000 (por 90 g). Disfruta cúrcuma natural para tus comidas.
+
+### Chips y pasabocas
+- Chips de plátano verde x 100 g: $6.000 (por 100 g) · Canaway. Disfruta chips de plátano verde, crujientes y naturales.
+- Chips de plátano maduro x 100 g: $6.000 (por 100 g) · Canaway. Disfruta chips de plátano maduro, crujientes y naturales.
+- Chips de yuca x 100 g: $6.000 (por 100 g) · Canaway. Disfruta chips de yuca, crujientes y naturales.
+
+### Vinos
+- Vino Canaway grande: $40.000 (por botella) · Canaway. Disfruta el vino artesanal Canaway.
+- Vino Canaway pequeño: $20.000 (por botella) · Canaway. Disfruta el vino artesanal Canaway.
+- Hidromiel Zacatín x 750 ml: $45.000 (por 750 ml) · Zacatín. Disfruta un aperitivo artesanal de miel y fruta.
+
+### Miel y colmena
+- Miel x 280 g: $20.000 (por 280 g) · Mieles de la Monarquía. Disfruta miel de abejas Apis mellifera, natural, de Granada, Antioquia.
+- Miel x 500 g: $34.000 (por 500 g) · Mieles de la Monarquía. Disfruta miel de abejas Apis mellifera, natural, en frasco de vidrio.
+- Miel de angelita x 10 ml (gotero): $12.000 (por 10 ml). Disfruta miel de abeja angelita (Tetragonisca angustula), en práctico gotero.
+- Polen x 250 g: $25.000 (por 250 g) · Mieles de la Monarquía. Disfruta polen de abejas, en práctico envase dosificador.
+- Propóleo x 25 ml: $20.000 (por 25 ml) · Mieles de la Monarquía. Disfruta propóleo de abejas, en frasco gotero.
+- Bálsamo labial x 5 g: $12.000 (por 5 g) · Mieles de la Monarquía. Cuida tus labios con este bálsamo de la colmena. Solo para uso externo.
+
+## Emprendimientos
+- Canaway: Café especial tipo exportación de la Finca La Esmeralda, vereda El Edén, Granada (Antioquia). También hacen chips crujientes y vino artesanal.
+- Amusic: Productores del café especial Arraiga, de proceso lavado.
+- Paneleros de Granada: Panela tradicional de Granada, hecha con jugo de caña.
+- Dulce Bendición JYC: Chocolates rellenos de fruta: uchuva y piña, en chocolate blanco o negro.
+- Blanquiados del Campo: Blanqueados, el dulce tradicional del campo.
+- Manjares de Granada: Galletas artesanales hechas en Granada.
+- Mieles de la Monarquía: Miel de abeja, polen, propóleo y bálsamo labial de la vereda Concordia, El Peñol (Antioquia).
+- Zacatín: Hidromiel, aperitivo artesanal de miel y fruta.
+- Robmary & Co: Productos integrales elaborados artesanalmente, como la granola en barra de maní y ajonjolí.
+
+## Cómo comprar
+1. Abrir https://luisalbertosanchez9-sys.github.io/sabores-de-mi-tierra/ y entrar al catálogo.
+2. Agregar productos al carrito.
+3. Llenar nombre, ciudad, dirección y forma de pago (Nequi, Daviplata, transferencia o contra entrega).
+4. Enviar el pedido por WhatsApp.

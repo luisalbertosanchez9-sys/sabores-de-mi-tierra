@@ -6,8 +6,27 @@
 <title>Sabores de mi Tierra · Pide aquí</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito+Sans:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="icon" href="img/logo.jpg">
+<link rel="icon" href="img/icono-192.png">
 <meta name="theme-color" content="#4a2614">
+<meta name="description" content="Tienda virtual de productos de emprendimientos de Granada, Antioquia: café especial, chocolates, panela, miel, chips y más. Pide por WhatsApp con envío a domicilio.">
+<link rel="canonical" href="https://luisalbertosanchez9-sys.github.io/sabores-de-mi-tierra/">
+<!-- Vista previa al compartir el enlace (WhatsApp, Facebook, Instagram) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sabores de mi Tierra">
+<meta property="og:title" content="Sabores de mi Tierra · Pide aquí">
+<meta property="og:description" content="Productos de emprendimientos de Granada, Antioquia. Pide por WhatsApp con envío a domicilio.">
+<meta property="og:url" content="https://luisalbertosanchez9-sys.github.io/sabores-de-mi-tierra/">
+<meta property="og:image" content="https://luisalbertosanchez9-sys.github.io/sabores-de-mi-tierra/img/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="es_CO">
+<meta name="twitter:card" content="summary_large_image">
+<!-- App instalable -->
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="img/icono-180.png">
+<meta name="apple-mobile-web-app-title" content="Sabores">
+<!-- Datos para Google y asistentes de IA -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Store","name":"Sabores de mi Tierra","description":"Tienda virtual de productos de emprendimientos de Granada, Antioquia","url":"https://luisalbertosanchez9-sys.github.io/sabores-de-mi-tierra/","image":"https://luisalbertosanchez9-sys.github.io/sabores-de-mi-tierra/img/logo.jpg","address":{"@type":"PostalAddress","addressLocality":"Granada","addressRegion":"Antioquia","addressCountry":"CO"},"telephone":"+573117564615","currenciesAccepted":"COP","paymentAccepted":"Nequi, Daviplata, Bre-B, transferencia bancaria, contra entrega"}</script>
 <link rel="stylesheet" href="css/tienda.css">
 </head>
 <body>
@@ -29,7 +48,9 @@
     </a>
     <a class="enlace" href="#catalogo"><b>Catálogo</b><small>¡Échale un vistazo!</small></a>
     <a class="enlace" id="btnPedido" href="#catalogo"><b>¡Haz tu pedido!</b><small>¡Escoge lo que quieras!</small></a>
+    <a class="enlace" href="#emprendimientos"><b>Nuestros emprendimientos</b><small>¡Conoce quién lo hace!</small></a>
   </div>
+  <button class="instalar" id="instalar" hidden>📲 Instalar la tienda en tu celular</button>
 </section>
 
 <!-- ============ CATÁLOGO (estilo Rappi) ============ -->
@@ -41,6 +62,15 @@
     <div class="lista" id="lista"></div>
   </div>
   <a class="flotante" id="flotante" href="#pedido" hidden><span id="fCant"></span><b>Ver carrito</b><span id="fTot"></span></a>
+</section>
+
+<!-- ============ EMPRENDIMIENTOS ============ -->
+<section class="vista" id="emprendimientos">
+  <header class="barra"><a href="#inicio" class="volver" aria-label="Volver"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7"/></svg></a><h2>Emprendimientos</h2></header>
+  <div class="cont">
+    <p class="intro">Cada producto de la tienda lo hace un emprendimiento de nuestra tierra. Al comprar, apoyas directamente a estas familias y productores.</p>
+    <div id="emps"></div>
+  </div>
 </section>
 
 <!-- ============ PEDIDO (se envía por WhatsApp) ============ -->
@@ -56,6 +86,7 @@
       <fieldset><legend>Forma de pago</legend>
         <div class="opc" id="pagos"></div>
       </fieldset>
+      <div class="pagoinfo" id="pagoInfo" hidden></div>
       <label>Notas (opcional)<textarea id="cnota" rows="2" placeholder="Indicaciones para la entrega, regalo…"></textarea></label>
       <div class="resumen" id="resumen"></div>
       <button class="enviar" id="enviar"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg>Finalizar compra por WhatsApp</button>
@@ -63,8 +94,14 @@
     </form>
   </div>
 </section>
+<!-- Ficha de producto -->
+<dialog class="ficha" id="ficha" aria-labelledby="fNom">
+  <button class="cerrar" id="fCerrar" aria-label="Cerrar">✕</button>
+  <div id="fCont"></div>
+</dialog>
 <div class="toast" id="toast" role="status"></div>
 <script src="js/datos.js"></script>
 <script src="js/tienda.js"></script>
+<script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
 </body>
 </html>

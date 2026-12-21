@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /sabores-de-mi-tierra/admin.html
+Sitemap: https://luisalbertosanchez9-sys.github.io/sabores-de-mi-tierra/sitemap.xml
