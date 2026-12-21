@@ -32,12 +32,13 @@ window.EMPRENDIMIENTOS = {
   'Manjares de Granada': { texto: 'Galletas artesanales hechas en Granada.' },
   'Mieles de la Monarquía': { texto: 'Miel de abeja, polen, propóleo y bálsamo labial de la vereda Concordia, El Peñol (Antioquia).' },
   'Zacatín': { texto: 'Hidromiel, aperitivo artesanal de miel y fruta.' },
+  'Tejipaz': { texto: 'Fruta deshidratada Aromáticas del Campo: elaborada a partir de fruta fresca, sin saborizantes ni preservativos.' },
   'Robmary & Co': { texto: 'Productos integrales elaborados artesanalmente, como la granola en barra de maní y ajonjolí.' }
 };
 
 // Versión del catálogo. Súbela (v4, v5…) cada vez que cambies la lista de abajo,
 // para que la tienda y la administración dejen de usar la lista vieja guardada en el navegador.
-window.VERSION_CATALOGO = 'v18';
+window.VERSION_CATALOGO = 'v19';
 
 // Catálogo real (documento "emprendimiento actualizado" + fotos del 21 de diciembre).
 // Formato: [nombre, categoría, precio, inventario (null = sin límite), descripción, emprendimiento, foto, unidad]
@@ -60,10 +61,10 @@ window.SEED = [
  ['Blanqueado individual','Chocolates y dulces',4000,null,'Disfruta nuestro dulce tradicional del campo.','Blanquiados del Campo','img/productos/blanqueados.jpg','por 1 unidad'],
  ['Blanqueados en caja','Chocolates y dulces',5000,null,'Disfruta nuestro dulce tradicional del campo, en caja.','Blanquiados del Campo','img/productos/blanqueados-caja.jpg','por caja'],
  // ----- Fruta deshidratada -----
- ['Fruta deshidratada x 40 g','Fruta deshidratada',12000,null,'Disfruta fruta deshidratada, un pasabocas natural.','','','por 40 g'],
- ['Fruta deshidratada x 120 g','Fruta deshidratada',24000,null,'Disfruta fruta deshidratada, un pasabocas natural.','','','por 120 g'],
- ['Fruta deshidratada x 240 g','Fruta deshidratada',42000,null,'Disfruta fruta deshidratada, un pasabocas natural.','','','por 240 g'],
- ['Fruta deshidratada x 480 g','Fruta deshidratada',70000,null,'Disfruta fruta deshidratada, un pasabocas natural.','','','por 480 g'],
+ ['Fruta deshidratada x 40 g','Fruta deshidratada',12000,null,'Disfruta fruta deshidratada elaborada a partir de fruta fresca, sin saborizantes ni preservativos. 100% fruta y libre de gluten.','Tejipaz','img/productos/fruta-deshidratada.jpg','por 40 g'],
+ ['Fruta deshidratada x 120 g','Fruta deshidratada',24000,null,'Disfruta fruta deshidratada elaborada a partir de fruta fresca, sin saborizantes ni preservativos. 100% fruta y libre de gluten.','Tejipaz','img/productos/fruta-deshidratada.jpg','por 120 g'],
+ ['Fruta deshidratada x 240 g','Fruta deshidratada',42000,null,'Disfruta fruta deshidratada elaborada a partir de fruta fresca, sin saborizantes ni preservativos. 100% fruta y libre de gluten.','Tejipaz','img/productos/fruta-deshidratada.jpg','por 240 g'],
+ ['Fruta deshidratada x 480 g','Fruta deshidratada',70000,null,'Disfruta fruta deshidratada elaborada a partir de fruta fresca, sin saborizantes ni preservativos. 100% fruta y libre de gluten.','Tejipaz','img/productos/fruta-deshidratada.jpg','por 480 g'],
  // ----- Galletas y granola -----
  ['Galletas multicereal de café x 5','Galletas y granola',14000,null,'Disfruta galletas artesanales multicereal con café.','Manjares de Granada','img/productos/galletas-manjares.jpg','por 5 unidades'],
  ['Barra de granola de maní y ajonjolí x 90 g','Galletas y granola',8000,null,'Disfruta un turrón de maní y ajonjolí elaborado artesanalmente.','Robmary & Co','img/productos/barra-granola.jpg','por 90 g'],
