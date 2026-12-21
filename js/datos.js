@@ -38,7 +38,7 @@ window.EMPRENDIMIENTOS = {
 
 // Versión del catálogo. Súbela (v4, v5…) cada vez que cambies la lista de abajo,
 // para que la tienda y la administración dejen de usar la lista vieja guardada en el navegador.
-window.VERSION_CATALOGO = 'v19';
+window.VERSION_CATALOGO = 'v20';
 
 // Catálogo real (documento "emprendimiento actualizado" + fotos del 21 de diciembre).
 // Formato: [nombre, categoría, precio, inventario (null = sin límite), descripción, emprendimiento, foto, unidad]
@@ -63,7 +63,7 @@ window.SEED = [
  // ----- Fruta deshidratada -----
  ['Fruta deshidratada x 40 g','Fruta deshidratada',12000,null,'Disfruta fruta deshidratada elaborada a partir de fruta fresca, sin saborizantes ni preservativos. 100% fruta y libre de gluten.','Tejipaz','img/productos/fruta-deshidratada.jpg','por 40 g'],
  ['Fruta deshidratada x 120 g','Fruta deshidratada',24000,null,'Disfruta fruta deshidratada elaborada a partir de fruta fresca, sin saborizantes ni preservativos. 100% fruta y libre de gluten.','Tejipaz','img/productos/fruta-deshidratada.jpg','por 120 g'],
- ['Fruta deshidratada x 240 g','Fruta deshidratada',42000,null,'Disfruta fruta deshidratada elaborada a partir de fruta fresca, sin saborizantes ni preservativos. 100% fruta y libre de gluten.','Tejipaz','img/productos/fruta-deshidratada.jpg','por 240 g'],
+ ['Fruta deshidratada x 240 g','Fruta deshidratada',42000,null,'Disfruta fruta deshidratada elaborada a partir de fruta fresca, sin saborizantes ni preservativos. 100% fruta y libre de gluten.','Tejipaz','img/productos/fruta-deshidratada-240.jpg','por 240 g'],
  ['Fruta deshidratada x 480 g','Fruta deshidratada',70000,null,'Disfruta fruta deshidratada elaborada a partir de fruta fresca, sin saborizantes ni preservativos. 100% fruta y libre de gluten.','Tejipaz','img/productos/fruta-deshidratada.jpg','por 480 g'],
  // ----- Galletas y granola -----
  ['Galletas multicereal de café x 5','Galletas y granola',14000,null,'Disfruta galletas artesanales multicereal con café.','Manjares de Granada','img/productos/galletas-manjares.jpg','por 5 unidades'],
