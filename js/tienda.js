@@ -28,6 +28,8 @@ const libre=p=>p.s==null?Infinity:p.s-cant(p.id);
 const subtotal=()=>Object.entries(cart).reduce((a,[id,q])=>a+(prods.find(p=>p.id===id)?.p||0)*q,0);
 const unidades=()=>Object.values(cart).reduce((a,q)=>a+q,0);
 const envio=()=>N.domicilio||0;
+const envioTxt=()=>N.domicilio==null?'Según destino':N.domicilio?cop(N.domicilio):'Gratis';
+const totalTxt=()=>N.domicilio==null?'Total sin envío':'Total';
 const contador=()=>{const u=unidades();$('#cCnt').textContent=u;$('#cCnt').hidden=!u};
 let cat='Todas';
 const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('show'),2200)};
@@ -68,7 +70,7 @@ $('#pagos').innerHTML=PAGOS.map((m,i)=>`<label><input type="radio" name="pago" v
 function renderPedido(){const ids=Object.keys(cart);renderPago();
  $('#items').innerHTML=ids.length?ids.map(id=>{const p=prods.find(x=>x.id===id);return `<div class="linea"><div><b>${esc(p.n)}</b><br><small>${cop(p.p)} c/u</small></div><div class="qty"><button data-d="${id}" aria-label="Quitar uno">−</button><b>${cart[id]}</b><button data-a="${id}" aria-label="Agregar uno">+</button></div><span class="t">${cop(p.p*cart[id])}</span></div>`}).join(''):'<p class="vacio">Tu carrito está vacío. <a href="#catalogo">Ve al catálogo</a> y escoge lo que quieras.</p>';
  const s=subtotal();
- $('#resumen').innerHTML=`<div><span>Subtotal</span><span>${cop(s)}</span></div><div><span>Envío</span><span>${N.domicilio?cop(N.domicilio):'Gratis'}</span></div><div class="tot"><span>Total</span><span>${cop(s+envio())}</span></div>`;
+ $('#resumen').innerHTML=`<div><span>Subtotal</span><span>${cop(s)}</span></div><div><span>Envío</span><span>${envioTxt()}</span></div><div class="tot"><span>${totalTxt()}</span><span>${cop(s+envio())}</span></div>${N.domicilio==null?'<small class="envnota">El valor del domicilio depende de tu dirección. Te lo confirmamos por WhatsApp.</small>':''}`;
  $('#enviar').disabled=!ids.length;
  $('#aviso').textContent=N.whatsapp?'Se abrirá WhatsApp con tu pedido listo para enviar.':'Aviso: el negocio aún no ha configurado su número de WhatsApp.'}
 $('#fp').addEventListener('submit',e=>{e.preventDefault();
@@ -79,7 +81,7 @@ $('#fp').addEventListener('submit',e=>{e.preventDefault();
  const digital=pago!=='Contra entrega'&&cuentas().length;
  const nota=$('#cnota').value.trim();
  const msg=[`Hola, ${N.nombre}. Quiero hacer esta compra:`,'',...lineas,'',
-  `Subtotal: ${cop(subtotal())}`,`Envío: ${N.domicilio?cop(N.domicilio):'Gratis'}`,`*Total: ${cop(subtotal()+envio())}*`,'',
+  `Subtotal: ${cop(subtotal())}`,`Envío: ${N.domicilio==null?'por confirmar según el destino':envioTxt()}`,`*${totalTxt()}: ${cop(subtotal()+envio())}*`,'',
   `Nombre: ${$('#cn').value.trim()}`,`Enviar a: ${$('#cd').value.trim()}, ${$('#cc').value.trim()}`,`Pago: ${pago}`,digital?'Te envío el comprobante de pago por aquí.':null,nota?`Notas: ${nota}`:null].filter(x=>x!==null).join('\n');
  window.open(wa(msg),'_blank');
  cart={};guardar();$('#fp').reset();renderCatalogo();renderPedido();toast('¡Gracias! Termina de enviar tu compra en WhatsApp')});

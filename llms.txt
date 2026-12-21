@@ -1,6 +1,6 @@
 # Sabores de mi Tierra
 
-> Tienda virtual de productos de emprendimientos de Granada, Antioquia, Colombia. Los pedidos se hacen desde la página y se envían por WhatsApp (+573117564615), con envío a domicilio.
+> Tienda virtual de productos de emprendimientos de Granada, Antioquia, Colombia. Los pedidos se hacen desde la página y se envían por WhatsApp (+573117564615), con envío a domicilio (el valor depende del destino).
 
 Tienda: https://luisalbertosanchez9-sys.github.io/sabores-de-mi-tierra/
 
@@ -35,6 +35,7 @@ Tienda: https://luisalbertosanchez9-sys.github.io/sabores-de-mi-tierra/
 ### Panela
 - Panela en bloques pequeños (960 g): $7.000 (por paquete (960 g)) · Paneleros de Granada. Disfruta nuestra panela tradicional de Granada en bloques pequeños, ideales para porciones. Ingredientes: jugo de caña deshidratado.
 - Panela en bloque x 2 (960 g): $5.500 (por 2 unidades (960 g)) · Paneleros de Granada. Disfruta nuestra panela tradicional de Granada. Ingredientes: jugo de caña deshidratado.
+- Panela pulverizada x 960 g: precio por confirmar (por 960 g). Disfruta nuestra panela pulverizada, fácil de disolver en tus bebidas.
 - Panela pulverizada agroecológica x 500 g: $8.000 (por 500 g) · Tejipaz. Disfruta panela pulverizada agroecológica de Granada y otros municipios de Antioquia, fácil de disolver en tus bebidas.
 - Panela pulverizada orgánica x 900 g: $10.000 (por 900 g) · Tejipaz. Disfruta panela pulverizada orgánica de Granada, Antioquia, fácil de disolver en tus bebidas.
 

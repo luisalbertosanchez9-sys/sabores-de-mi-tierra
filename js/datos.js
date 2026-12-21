@@ -10,8 +10,8 @@ window.NEGOCIO = {
   whatsapp: '573117564615',
   instagram: '',   // ej. 'https://instagram.com/tu_usuario'
   tiktok: '',      // ej. 'https://tiktok.com/@tu_usuario'
-  horario: 'Tienda 100% virtual · Pedidos por WhatsApp · Envíos a domicilio',
-  domicilio: 4000, // costo del envío en pesos (0 si es gratis)
+  horario: 'Tienda 100% virtual · Pedidos por WhatsApp · Envíos a domicilio según destino',
+  domicilio: null, // costo del envío en pesos; 0 = gratis; null = depende del destino (se confirma por WhatsApp)
   // Dirección pública de la tienda (se usa al compartir productos y en Google).
   url: 'https://luisalbertosanchez9-sys.github.io/sabores-de-mi-tierra/',
   // Datos para que el cliente pague. Déjalos vacíos ('') si no quieres mostrarlos.
@@ -38,7 +38,7 @@ window.EMPRENDIMIENTOS = {
 
 // Versión del catálogo. Súbela (v4, v5…) cada vez que cambies la lista de abajo,
 // para que la tienda y la administración dejen de usar la lista vieja guardada en el navegador.
-window.VERSION_CATALOGO = 'v22';
+window.VERSION_CATALOGO = 'v23';
 
 // Catálogo real (documento "emprendimiento actualizado" + fotos del 21 de diciembre).
 // Formato: [nombre, categoría, precio, inventario (null = sin límite), descripción, emprendimiento, foto, unidad]
@@ -91,5 +91,7 @@ window.SEED = [
  ['Miel de angelita x 10 ml (gotero)','Miel y colmena',12000,null,'Disfruta miel de abeja angelita (Tetragonisca angustula), en práctico gotero.','','img/productos/miel-angelita.jpg','por 10 ml'],
  ['Polen x 250 g','Miel y colmena',25000,null,'Disfruta polen de abejas, en práctico envase dosificador.','Mieles de la Monarquía','img/productos/polen.jpg','por 250 g'],
  ['Propóleo x 25 ml','Miel y colmena',20000,null,'Disfruta propóleo de abejas, en frasco gotero.','Mieles de la Monarquía','img/productos/propoleo.jpg','por 25 ml'],
- ['Bálsamo labial x 5 g','Miel y colmena',12000,null,'Cuida tus labios con este bálsamo de la colmena. Solo para uso externo.','Mieles de la Monarquía','img/productos/balsamo-labial.jpg','por 5 g']
+ ['Bálsamo labial x 5 g','Miel y colmena',12000,null,'Cuida tus labios con este bálsamo de la colmena. Solo para uso externo.','Mieles de la Monarquía','img/productos/balsamo-labial.jpg','por 5 g'],
+ // Agregado después: va al final para no cambiar los enlaces de los productos que ya existen
+ ['Panela pulverizada x 960 g','Panela',0,null,'Disfruta nuestra panela pulverizada, fácil de disolver en tus bebidas.','','img/productos/panela-pulverizada.jpg','por 960 g']
 ];
