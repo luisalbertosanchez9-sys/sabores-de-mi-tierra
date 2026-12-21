@@ -8,7 +8,7 @@ window.NEGOCIO = {
   // Número de WhatsApp con indicativo de país y sin espacios ni '+', ej. '573001234567'.
   // Mientras esté vacío, la tienda avisa que falta configurarlo.
   whatsapp: '573117564615',
-  instagram: '',   // ej. 'https://instagram.com/tu_usuario'
+  instagram: 'https://www.instagram.com/_saboresdemitierra.18_',   // ej. 'https://instagram.com/tu_usuario'
   tiktok: '',      // ej. 'https://tiktok.com/@tu_usuario'
   horario: 'Tienda 100% virtual · Pedidos por WhatsApp · Envíos a domicilio según destino',
   domicilio: null, // costo del envío en pesos; 0 = gratis; null = depende del destino (se confirma por WhatsApp)
