@@ -76,5 +76,5 @@ Tienda: https://luisalbertosanchez9-sys.github.io/sabores-de-mi-tierra/
 ## Cómo comprar
 1. Abrir https://luisalbertosanchez9-sys.github.io/sabores-de-mi-tierra/ y entrar al catálogo.
 2. Agregar productos al carrito.
-3. Llenar nombre, ciudad, dirección y forma de pago (Nequi, Daviplata, transferencia o contra entrega).
+3. Llenar nombre, ciudad, dirección y forma de pago (Nequi o Bancolombia).
 4. Enviar el pedido por WhatsApp.

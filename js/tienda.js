@@ -5,7 +5,7 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const cop=n=>'$'+Math.round(n).toLocaleString('es-CO');
 const COLS=['#6b3a1f','#3f6b2a','#c98a2b','#9c2a1c','#8a5a2b','#5e7d3a'];
-const PAGOS=['Nequi','Daviplata',...(window.NEGOCIO.breb?['Bre-B']:[]),'Transferencia bancaria','Contra entrega'];
+const PAGOS=['Nequi','Bancolombia'];
 const EMP=window.EMPRENDIMIENTOS||{};
 
 // Productos: si el punto de venta ya los editó en este navegador, se usan esos; si no, el catálogo de ejemplo.
@@ -103,9 +103,9 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-shar
  window.open('https://wa.me/?text='+encodeURIComponent(txt+'\n'+url),'_blank')});
 
 // ---------- Datos de pago (Bre-B, Nequi, Daviplata) ----------
-const cuentas=()=>[['Llave Bre-B',N.breb],['Nequi',N.nequi],['Daviplata',N.daviplata]].filter(c=>c[1]);
+const cuentas=()=>[['Llave Bre-B',N.breb],['Nequi',N.nequi],['Bancolombia',N.bancolombia]].filter(c=>c[1]);
 function renderPago(){const box=$('#pagoInfo');const sel=document.querySelector('input[name=pago]:checked')?.value;
- let cs=cuentas();if(sel==='Nequi')cs=cs.filter(c=>c[0]!=='Daviplata');if(sel==='Daviplata')cs=cs.filter(c=>c[0]!=='Nequi');if(sel==='Bre-B')cs=cs.filter(c=>c[0]==='Llave Bre-B');
+ let cs=cuentas();if(sel==='Nequi')cs=cs.filter(c=>c[0]!=='Bancolombia');if(sel==='Bancolombia')cs=cs.filter(c=>c[0]!=='Nequi');
  if(!sel||sel==='Contra entrega'||!cs.length){box.hidden=true;return}
  box.hidden=false;box.innerHTML=`<b>Datos para tu pago</b>${cs.map(([k,v])=>`<div class="cta"><span>${k}: <strong>${esc(v)}</strong></span><button type="button" class="copiar" data-copiar="${esc(v)}">Copiar</button></div>`).join('')}${N.titular?`<small>A nombre de ${esc(N.titular)}</small>`:''}<small>Paga el total y envía el comprobante por WhatsApp junto con tu pedido.</small>`}
 $('#pagos').addEventListener('change',renderPago);

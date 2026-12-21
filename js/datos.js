@@ -17,7 +17,7 @@ window.NEGOCIO = {
   // Datos para que el cliente pague. Déjalos vacíos ('') si no quieres mostrarlos.
   breb: '',        // llave Bre-B, ej. '@saboresdemitierra' o un número de celular
   nequi: '',       // número de Nequi, ej. '3117564615'
-  daviplata: '',   // número de Daviplata
+  bancolombia: '', // cuenta Bancolombia, ej. 'Ahorros 123-456789-01'
   titular: ''      // a nombre de quién están las cuentas
 };
 
@@ -37,7 +37,7 @@ window.EMPRENDIMIENTOS = {
 
 // Versión del catálogo. Súbela (v4, v5…) cada vez que cambies la lista de abajo,
 // para que la tienda y la administración dejen de usar la lista vieja guardada en el navegador.
-window.VERSION_CATALOGO = 'v15';
+window.VERSION_CATALOGO = 'v16';
 
 // Catálogo real (documento "emprendimiento actualizado" + fotos del 21 de diciembre).
 // Formato: [nombre, categoría, precio, inventario (null = sin límite), descripción, emprendimiento, foto, unidad]
