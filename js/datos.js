@@ -37,7 +37,7 @@ window.EMPRENDIMIENTOS = {
 
 // Versión del catálogo. Súbela (v4, v5…) cada vez que cambies la lista de abajo,
 // para que la tienda y la administración dejen de usar la lista vieja guardada en el navegador.
-window.VERSION_CATALOGO = 'v14';
+window.VERSION_CATALOGO = 'v15';
 
 // Catálogo real (documento "emprendimiento actualizado" + fotos del 21 de diciembre).
 // Formato: [nombre, categoría, precio, inventario (null = sin límite), descripción, emprendimiento, foto, unidad]
@@ -73,7 +73,7 @@ window.SEED = [
  ['Panela pulverizada x 500 g','Panela',8000,null,'Disfruta nuestra panela pulverizada, fácil de disolver en tus bebidas.','','img/productos/panela-pulverizada.jpg','por 500 g'],
  ['Panela pulverizada x 900 g','Panela',10000,null,'Disfruta nuestra panela pulverizada, fácil de disolver en tus bebidas.','','img/productos/panela-pulverizada.jpg','por 900 g'],
  // ----- Huevos -----
- ['Huevos de campo x 30','Huevos',17000,null,'Disfruta huevos frescos de campo.','','','por 30 unidades'],
+ ['Huevos de campo x 30','Huevos',17000,null,'Disfruta huevos frescos de campo, en bandeja de 30.','','img/productos/huevos.jpg','por 30 unidades'],
  // ----- Especias -----
  ['Cúrcuma x 90 g','Especias',12000,null,'Disfruta cúrcuma natural para tus comidas.','','','por 90 g'],
  // ----- Chips -----
