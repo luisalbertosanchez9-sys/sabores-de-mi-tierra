@@ -16,7 +16,7 @@ window.NEGOCIO = {
 
 // Versión del catálogo. Súbela (v4, v5…) cada vez que cambies la lista de abajo,
 // para que la tienda y la administración dejen de usar la lista vieja guardada en el navegador.
-window.VERSION_CATALOGO = 'v4';
+window.VERSION_CATALOGO = 'v5';
 
 // Catálogo real (documento "emprendimiento actualizado" + fotos del 21 de diciembre).
 // Formato: [nombre, categoría, precio, inventario (null = sin límite), descripción, emprendimiento, foto]
@@ -49,7 +49,7 @@ window.SEED = [
  ['Panela pulverizada 500 g','Panela',8000,null,'Panela en polvo.','',''],
  ['Panela pulverizada 900 g','Panela',10000,null,'Panela en polvo.','',''],
  // ----- Huevos -----
- ['Huevos de campo x 30','Huevos',17000,null,'Canasta de 30 huevos frescos de campo.','Luismar',''],
+ ['Huevos de campo x 30','Huevos',17000,null,'Canasta de 30 huevos frescos de campo.','',''],
  // ----- Especias -----
  ['Cúrcuma 90 g','Especias',12000,null,'','',''],
  // ----- Chips -----
