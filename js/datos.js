@@ -38,7 +38,7 @@ window.EMPRENDIMIENTOS = {
 
 // Versión del catálogo. Súbela (v4, v5…) cada vez que cambies la lista de abajo,
 // para que la tienda y la administración dejen de usar la lista vieja guardada en el navegador.
-window.VERSION_CATALOGO = 'v23';
+window.VERSION_CATALOGO = 'v24';
 
 // Catálogo real (documento "emprendimiento actualizado" + fotos del 21 de diciembre).
 // Formato: [nombre, categoría, precio, inventario (null = sin límite), descripción, emprendimiento, foto, unidad]
@@ -93,5 +93,5 @@ window.SEED = [
  ['Propóleo x 25 ml','Miel y colmena',20000,null,'Disfruta propóleo de abejas, en frasco gotero.','Mieles de la Monarquía','img/productos/propoleo.jpg','por 25 ml'],
  ['Bálsamo labial x 5 g','Miel y colmena',12000,null,'Cuida tus labios con este bálsamo de la colmena. Solo para uso externo.','Mieles de la Monarquía','img/productos/balsamo-labial.jpg','por 5 g'],
  // Agregado después: va al final para no cambiar los enlaces de los productos que ya existen
- ['Panela pulverizada x 960 g','Panela',0,null,'Disfruta nuestra panela pulverizada, fácil de disolver en tus bebidas.','','img/productos/panela-pulverizada.jpg','por 960 g']
+ ['Panela pulverizada x 960 g','Panela',10000,null,'Disfruta nuestra panela pulverizada, fácil de disolver en tus bebidas.','','img/productos/panela-pulverizada.jpg','por 960 g']
 ];
