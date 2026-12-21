@@ -16,7 +16,7 @@ window.NEGOCIO = {
 
 // Versión del catálogo. Súbela (v4, v5…) cada vez que cambies la lista de abajo,
 // para que la tienda y la administración dejen de usar la lista vieja guardada en el navegador.
-window.VERSION_CATALOGO = 'v5';
+window.VERSION_CATALOGO = 'v6';
 
 // Catálogo real (documento "emprendimiento actualizado" + fotos del 21 de diciembre).
 // Formato: [nombre, categoría, precio, inventario (null = sin límite), descripción, emprendimiento, foto]
@@ -33,7 +33,7 @@ window.SEED = [
  // ----- Chocolates y dulces -----
  ['Chocolates rellenos de uchuva o piña','Chocolates y dulces',10000,null,'Chocolate blanco o negro. Indica sabor y chocolate en las notas del pedido.','Dulce Bendición JYC','img/productos/chocolates-rellenos.jpg'],
  ['Chocolate bola 100% cacao','Chocolates y dulces',10000,null,'Natural, para chocolate caliente. Cacao puro.','','img/productos/chocolate-bola-natural.jpg'],
- ['Chocolate bola con clavos y canela','Chocolates y dulces',10000,null,'Para chocolate caliente, con clavos y canela.','',''],
+ ['Chocolate bola con clavos y canela','Chocolates y dulces',10000,null,'Para chocolate caliente, con clavos y canela.','','img/productos/chocolate-bola-clavos-canela.jpg'],
  ['Blanqueado individual','Chocolates y dulces',4000,null,'Dulce tradicional.','Blanquiados del Campo','img/productos/blanqueados.jpg'],
  ['Blanqueado en caja','Chocolates y dulces',5000,null,'Dulce tradicional en caja.','Blanquiados del Campo','img/productos/blanqueados-caja.jpg'],
  // ----- Fruta deshidratada -----
