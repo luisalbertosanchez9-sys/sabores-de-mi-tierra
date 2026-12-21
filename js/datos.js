@@ -37,7 +37,7 @@ window.EMPRENDIMIENTOS = {
 
 // Versión del catálogo. Súbela (v4, v5…) cada vez que cambies la lista de abajo,
 // para que la tienda y la administración dejen de usar la lista vieja guardada en el navegador.
-window.VERSION_CATALOGO = 'v16';
+window.VERSION_CATALOGO = 'v17';
 
 // Catálogo real (documento "emprendimiento actualizado" + fotos del 21 de diciembre).
 // Formato: [nombre, categoría, precio, inventario (null = sin límite), descripción, emprendimiento, foto, unidad]
@@ -81,8 +81,8 @@ window.SEED = [
  ['Chips de plátano maduro x 100 g','Chips y pasabocas',6000,null,'Disfruta chips de plátano maduro, crujientes y naturales.','Canaway','img/productos/chips.jpg','por 100 g'],
  ['Chips de yuca x 100 g','Chips y pasabocas',6000,null,'Disfruta chips de yuca, crujientes y naturales.','Canaway','img/productos/chips.jpg','por 100 g'],
  // ----- Vinos -----
- ['Vino Canaway grande','Vinos',40000,null,'Disfruta el vino artesanal Canaway.','Canaway','','por botella'],
- ['Vino Canaway pequeño','Vinos',20000,null,'Disfruta el vino artesanal Canaway.','Canaway','','por botella'],
+ ['Vino Canaway grande','Vinos',40000,null,'Disfruta el vino artesanal Canaway.','Canaway','img/productos/vino-canaway.jpg','por botella'],
+ ['Vino Canaway pequeño','Vinos',20000,null,'Disfruta el vino artesanal Canaway.','Canaway','img/productos/vino-canaway.jpg','por botella'],
  ['Hidromiel Zacatín x 750 ml','Vinos',45000,null,'Disfruta un aperitivo artesanal de miel y fruta.','Zacatín','img/productos/hidromiel-zacatin.jpg','por 750 ml'],
  // ----- Miel y colmena -----
  ['Miel x 280 g','Miel y colmena',20000,null,'Disfruta miel de abejas Apis mellifera, natural, de Granada, Antioquia.','Mieles de la Monarquía','img/productos/miel-280.jpg','por 280 g'],
