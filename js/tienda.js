@@ -46,16 +46,16 @@ $('#btnPedido').addEventListener('click',e=>{if(unidades()){e.preventDefault();l
 $('#btnChat').addEventListener('click',e=>{if(!N.whatsapp){e.preventDefault();toast('Falta configurar el número de WhatsApp')}});
 
 // ---------- Catálogo ----------
-function controles(p){const q=cant(p.id);
+function controles(p){if(!p.p)return '';const q=cant(p.id);
  if(!q)return `<button class="mas" data-a="${p.id}" aria-label="Agregar ${esc(p.n)}" ${libre(p)<=0?'disabled':''}>+</button>`;
  return `<div class="qty"><button data-d="${p.id}" aria-label="Quitar uno">−</button><b>${q}</b><button data-a="${p.id}" aria-label="Agregar uno" ${libre(p)<=0?'disabled':''}>+</button></div>`}
 function renderCatalogo(){
  $('#cats').innerHTML=['Todas',...cats].map(c=>`<button class="chip${c===cat?' on':''}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
  const q=$('#q').value.trim().toLowerCase();
  const grupos=(cat==='Todas'?cats:[cat]).map(c=>[c,prods.filter(p=>p.c===c&&p.n.toLowerCase().includes(q))]).filter(g=>g[1].length);
- $('#lista').innerHTML=grupos.length?grupos.map(([c,ps])=>`<h3 class="cat">${esc(c)}</h3>`+ps.map(p=>`<div class="item${p.s!=null&&p.s<=0?' agot':''}"><div><b>${esc(p.n)}</b>${p.e&&p.e!=='Por asignar'?`<small class="emp">${esc(p.e)}</small>`:''}<p>${esc(desc(p))}</p><span class="p">${cop(p.p)}</span>${p.s!=null&&p.s<=0?' · Agotado':''}</div>${foto(p)?`<div class="foto img"><img src="${esc(foto(p))}" alt="${esc(p.n)}" loading="lazy">${controles(p)}</div>`:`<div class="foto" style="background:${col(p.c)}">${esc(p.n.trim()[0]||'?')}${controles(p)}</div>`}</div>`).join('')).join(''):'<p class="vacio">No encontramos ese producto.</p>';
+ $('#lista').innerHTML=grupos.length?grupos.map(([c,ps])=>`<h3 class="cat">${esc(c)}</h3>`+ps.map(p=>`<div class="item${p.s!=null&&p.s<=0?' agot':''}"><div><b>${esc(p.n)}</b>${p.e&&p.e!=='Por asignar'?`<small class="emp">${esc(p.e)}</small>`:''}<p>${esc(desc(p))}</p><span class="p">${p.p?cop(p.p):'Precio por confirmar'}</span>${p.s!=null&&p.s<=0?' · Agotado':''}</div>${foto(p)?`<div class="foto img"><img src="${esc(foto(p))}" alt="${esc(p.n)}" loading="lazy">${controles(p)}</div>`:`<div class="foto" style="background:${col(p.c)}">${esc(p.n.trim()[0]||'?')}${controles(p)}</div>`}</div>`).join('')).join(''):'<p class="vacio">No encontramos ese producto.</p>';
  contador();const u=unidades();$('#flotante').hidden=!u;$('#fCant').textContent=u;$('#fTot').textContent=cop(subtotal())}
-function cambiar(id,d){const p=prods.find(x=>x.id===id);if(!p)return;if(d>0&&libre(p)<=0){toast('No hay más unidades de '+p.n);return}
+function cambiar(id,d){const p=prods.find(x=>x.id===id);if(!p||(d>0&&!p.p))return;if(d>0&&libre(p)<=0){toast('No hay más unidades de '+p.n);return}
  cart[id]=cant(id)+d;if(cart[id]<=0)delete cart[id];guardar();renderCatalogo();renderPedido();if(d>0)toast('Agregado al carrito: '+p.n)}
 $('#q').addEventListener('input',renderCatalogo);
 $('#cats').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){cat=b.dataset.c;renderCatalogo()}});

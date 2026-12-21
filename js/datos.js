@@ -16,11 +16,12 @@ window.NEGOCIO = {
 
 // Versión del catálogo. Súbela (v4, v5…) cada vez que cambies la lista de abajo,
 // para que la tienda y la administración dejen de usar la lista vieja guardada en el navegador.
-window.VERSION_CATALOGO = 'v8';
+window.VERSION_CATALOGO = 'v9';
 
 // Catálogo real (documento "emprendimiento actualizado" + fotos del 21 de diciembre).
 // Formato: [nombre, categoría, precio, inventario (null = sin límite), descripción, emprendimiento, foto]
 // La foto es opcional: ruta dentro de la carpeta img/.
+// Precio 0 = "Precio por confirmar": se muestra en la tienda pero no se puede agregar al carrito.
 window.SEED = [
  // ----- Café -----
  ['Café Canaway lavado 250 g','Café',32000,null,'Café especial tipo exportación, proceso lavado. En grano o molido. Finca La Esmeralda, vereda El Edén, Granada.','Canaway','img/productos/canaway-lavado-250.jpg'],
@@ -45,7 +46,8 @@ window.SEED = [
  ['Galletas multicereal de café x 5','Galletas y granola',14000,null,'Galletas artesanales.','Manjares de Granada','img/productos/galletas-manjares.jpg'],
  ['Barra de granola 90 g','Galletas y granola',8000,null,'Turrón de maní y ajonjolí, elaborado artesanalmente.','Robmary & Co','img/productos/barra-granola.jpg'],
  // ----- Panela -----
- ['Panela en par de 2 libras (960 g)','Panela',5500,null,'Panela tradicional de Granada. Ingredientes: jugo de caña deshidratado.','Paneleros de Granada','img/productos/panela-granada.jpg'],
+ ['Panela en par pequeño','Panela',0,null,'Panela tradicional de Granada. Ingredientes: jugo de caña deshidratado.','Paneleros de Granada','img/productos/panela-granada.jpg'],
+ ['Panela en par de 2 libras (960 g)','Panela',5500,null,'Panela tradicional de Granada. Ingredientes: jugo de caña deshidratado.','Paneleros de Granada',''],
  ['Panela pulverizada 500 g','Panela',8000,null,'Panela en polvo.','','img/productos/panela-pulverizada.jpg'],
  ['Panela pulverizada 900 g','Panela',10000,null,'Panela en polvo.','','img/productos/panela-pulverizada.jpg'],
  // ----- Huevos -----
