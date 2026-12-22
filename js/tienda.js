@@ -127,6 +127,11 @@ try{const base=N.url||location.href.split('#')[0];const ld={'@context':'https://
 let instalarEv;addEventListener('beforeinstallprompt',e=>{e.preventDefault();instalarEv=e;$('#instalar').hidden=false});
 $('#instalar').addEventListener('click',async()=>{if(!instalarEv)return;instalarEv.prompt();await instalarEv.userChoice;instalarEv=null;$('#instalar').hidden=true});
 
+// ---------- Video de Granada (portada) ----------
+{const v=$('#heroVideo'),b=$('#sonido');if(v&&b){
+ b.addEventListener('click',()=>{v.muted=!v.muted;if(!v.muted){v.currentTime=0;v.play().catch(()=>{})}b.textContent=v.muted?'🔇 Activar sonido':'🔊 Silenciar';b.setAttribute('aria-pressed',String(!v.muted));b.setAttribute('aria-label',v.muted?'Activar sonido del video':'Silenciar el video')});
+ addEventListener('hashchange',()=>{if(location.hash.slice(1)&&location.hash!=='#inicio'){if(!v.muted){v.muted=true;b.textContent='🔇 Activar sonido';b.setAttribute('aria-pressed','false')}v.pause()}else v.play().catch(()=>{})});}}
+
 // ---------- Navegación ----------
 const ruta=()=>{let h=location.hash.slice(1);const prod=h.startsWith('producto-')&&prods.find(p=>p.id===h.slice(9));if(prod)h='catalogo';const v=['inicio','catalogo','pedido','emprendimientos'].includes(h)?h:'inicio';
  document.querySelectorAll('.vista').forEach(s=>s.classList.toggle('on',s.id===v));scrollTo(0,0);
