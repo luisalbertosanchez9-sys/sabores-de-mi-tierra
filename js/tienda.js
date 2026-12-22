@@ -8,15 +8,17 @@ const COLS=['#6b3a1f','#3f6b2a','#c98a2b','#9c2a1c','#8a5a2b','#5e7d3a'];
 const PAGOS=['Nequi','Bancolombia'];
 const EMP=window.EMPRENDIMIENTOS||{};
 
-// Productos: si el punto de venta ya los editó en este navegador, se usan esos; si no, el catálogo de ejemplo.
+// Productos: el catálogo que publica el administrador en la nube (Firebase).
+// Mientras llega se muestra la última copia guardada en este celular, o el catálogo de js/datos.js.
 let prods;
 const V=window.VERSION_CATALOGO||'v2';
-try{prods=JSON.parse(localStorage.getItem('sabores-'+V))?.prods}catch(e){}
+try{prods=JSON.parse(localStorage.getItem('sabores-nube'))?.prods}catch(e){}
+if(!prods)try{prods=JSON.parse(localStorage.getItem('sabores-'+V))?.prods}catch(e){}
 if(!prods)prods=window.SEED.map((p,i)=>({id:'p'+i,n:p[0],c:p[1],p:p[2],s:p[3],d:p[4]||'',e:p[5]||'',i:p[6]||'',u:p[7]||''}));
 const foto=p=>p.i||(window.SEED.find(s=>s[0]===p.n)||[])[6]||'';
 const uni=p=>p.u||(window.SEED.find(s=>s[0]===p.n)||[])[7]||'';
 const desc=p=>p.d||(window.SEED.find(s=>s[0]===p.n)||[])[4]||'';
-const cats=[...new Set(prods.map(p=>p.c))];
+let cats=[...new Set(prods.map(p=>p.c))];
 const col=c=>COLS[cats.indexOf(c)%COLS.length];
 
 let cart={};
@@ -83,6 +85,8 @@ $('#fp').addEventListener('submit',e=>{e.preventDefault();
  const msg=[`Hola, ${N.nombre}. Quiero hacer esta compra:`,'',...lineas,'',
   `Subtotal: ${cop(subtotal())}`,`Envío: ${N.domicilio==null?'por confirmar según el destino':envioTxt()}`,`*${totalTxt()}: ${cop(subtotal()+envio())}*`,'',
   `Nombre: ${$('#cn').value.trim()}`,`Enviar a: ${$('#cd').value.trim()}, ${$('#cc').value.trim()}`,`Pago: ${pago}`,digital?'Te envío el comprobante de pago por aquí.':null,nota?`Notas: ${nota}`:null].filter(x=>x!==null).join('\n');
+ window.nubePedido?.({f:new Date().toISOString(),cliente:$('#cn').value.trim(),dir:$('#cd').value.trim(),ciudad:$('#cc').value.trim(),pago,nota,total:subtotal(),
+  items:Object.entries(cart).map(([id,q])=>{const p=prods.find(x=>x.id===id);return{id,n:p.n,p:p.p,q,e:p.e||''}})});
  window.open(wa(msg),'_blank');
  cart={};guardar();$('#fp').reset();renderCatalogo();renderPedido();toast('¡Gracias! Termina de enviar tu compra en WhatsApp')});
 
@@ -140,4 +144,13 @@ const ruta=()=>{let h=location.hash.slice(1);const prod=h.startsWith('producto-'
  if(prod)abrirFicha(prod.id,true)};
 addEventListener('hashchange',ruta);
 ruta();
+
+// ---------- Catálogo en la nube: precios, productos e inventario al día ----------
+window.nubeCatalogo?.().then(n=>{if(!n)return;
+ const nuevo=JSON.stringify(n.prods);if(nuevo===JSON.stringify(prods))return;
+ try{localStorage.setItem('sabores-nube',JSON.stringify(n))}catch(e){}
+ prods=n.prods;cats=[...new Set(prods.map(p=>p.c))];if(cat!=='Todas'&&!cats.includes(cat))cat='Todas';
+ for(const id in cart){const p=prods.find(x=>x.id===id);if(!p||!p.p)delete cart[id];else if(p.s!=null&&cart[id]>p.s){cart[id]=Math.max(0,p.s);if(!cart[id])delete cart[id]}}
+ guardar();contador();const v=document.querySelector('.vista.on')?.id;
+ if(v==='catalogo')renderCatalogo();if(v==='pedido')renderPedido();if(v==='emprendimientos')renderEmps();if($('#ficha').open){const id=$('#fCont [data-share]')?.dataset.share;if(id)renderFicha(id)}});
 }

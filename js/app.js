@@ -1,5 +1,6 @@
 // Sabores de mi Tierra - lógica del punto de venta.
-// Los datos (productos y ventas) se guardan en localStorage bajo la clave 'sabores-' + VERSION_CATALOGO (js/datos.js).
+// Los datos (productos, ventas y pedidos) viven en la nube (Firebase, ver js/nube-admin.js).
+// Además se guarda una copia en este navegador (localStorage 'sabores-' + VERSION_CATALOGO) para abrir rápido.
 
 // Etiquetas para las tablas apiladas en móvil
 new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true});
@@ -10,7 +11,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const cop=n=>'$'+Math.round(n).toLocaleString('es-CO');
 const num=v=>Number(String(v).replace(/[^\d]/g,''))||0;
 const hoy=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-const PAGOS=['Efectivo','Nequi','Daviplata','Tarjeta'];
+const PAGOS=['Efectivo','Nequi','Bancolombia','Daviplata','Tarjeta'];
 const COLS=['#6b3a1f','#3f6b2a','#c98a2b','#9c2a1c','#8a5a2b','#5e7d3a'];
 
 // El catálogo de ejemplo (SEED) vive en js/datos.js, compartido con la tienda.
@@ -22,10 +23,11 @@ const V=window.VERSION_CATALOGO||'v2';
 const ventasViejas=()=>{const n=parseInt(V.slice(1));for(let k=n-1;k>=2;k--){try{const o=JSON.parse(localStorage.getItem('sabores-v'+k));if(o)return o.ventas||[]}catch(e){}}return[]};
 const load=()=>{try{st=JSON.parse(localStorage.getItem('sabores-'+V))}catch(e){}
  if(!st)st={prods:SEED.map((p,i)=>({id:'p'+i,n:p[0],c:p[1],p:p[2],s:p[3],d:p[4]||'',e:p[5]||'',i:p[6]||''})),ventas:ventasViejas(),nid:SEED.length}};
-const save=()=>{try{localStorage.setItem('sabores-'+V,JSON.stringify(st))}catch(e){}};
+const guardarLocal=()=>{try{localStorage.setItem('sabores-'+V,JSON.stringify(st))}catch(e){}};
+const save=()=>{guardarLocal();window.NubeAdmin?.guardarCatalogo(st.prods,st.nid)};
 load();
 
-let cart={},cat='Todas',pago='Efectivo';
+let cart={},cat='Todas',pago='Efectivo',pedidos=[];
 const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('show'),2200)};
 const cats=()=>[...new Set(st.prods.map(p=>p.c))];
 const col=c=>COLS[cats().indexOf(c)%COLS.length];
@@ -70,13 +72,19 @@ function renderVentas(){const vs=ventasDia();const tot=vs.reduce((a,v)=>a+v.t,0)
 // ---------- Productos ----------
 function renderProds(){$('#tp').innerHTML=st.prods.map(p=>`<tr><td><input data-f="n" data-id="${p.id}" value="${esc(p.n)}" aria-label="Nombre"></td><td><input data-f="c" data-id="${p.id}" value="${esc(p.c)}" list="catlist" aria-label="Categoría"></td><td><input data-f="e" data-id="${p.id}" value="${esc(p.e||'')}" list="emplist" aria-label="Emprendimiento"></td><td class="r"><input data-f="p" data-id="${p.id}" value="${p.p}" inputmode="numeric" aria-label="Precio" style="text-align:right"></td><td class="r"><input data-f="s" data-id="${p.id}" value="${p.s==null?'':p.s}" placeholder="Sin límite" inputmode="numeric" aria-label="Inventario" style="text-align:right"></td><td><button class="mini" data-del="${p.id}">Eliminar</button></td></tr>`).join('');renderCats()}
 
+// ---------- Pedidos de la tienda virtual ----------
+function renderPedidos(){const n=pedidos.length;const b=document.querySelector('nav [data-v=pedidos]');if(b)b.textContent='Pedidos'+(n?' ('+n+')':'');
+ if(!$('#pedidos').classList.contains('on'))return;
+ $('#lp').innerHTML=n?pedidos.map(o=>{let its=[];try{its=JSON.parse(o.items)}catch(e){}const d=new Date(o.f);const fh=isNaN(d)?'':d.toLocaleString('es-CO',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
+  return `<article class="pedido"><div class="ph"><b>${esc(o.cliente||'Cliente')}</b><span>${esc(fh)}</span></div><ul>${its.map(i=>`<li>${i.q}× ${esc(i.n)} <span>${cop(i.p*i.q)}</span></li>`).join('')}</ul><p class="pd">${esc([o.dir,o.ciudad].filter(Boolean).join(', '))}${o.nota?'<br>Nota: '+esc(o.nota):''}</p><div class="pt"><span>Pago: ${esc(o.pago)}</span><b>${cop(o.total)}</b></div><div class="pa"><button class="btn" data-vender="${o.id}">Registrar venta</button><button class="ghost" data-descartar="${o.id}">Descartar</button></div></article>`}).join(''):'<p class="empty">No hay pedidos nuevos de la tienda virtual. Cuando un cliente envíe su pedido por WhatsApp, también aparecerá aquí.</p>'}
+
 // ---------- Navegación ----------
 function show(v){document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));
  document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id===v));
- if(v==='vender')renderVender();if(v==='ventas')renderVentas();if(v==='productos')renderProds()}
+ if(v==='vender')renderVender();if(v==='ventas')renderVentas();if(v==='productos')renderProds();if(v==='pedidos')renderPedidos()}
 
 document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b){location.hash=b.dataset.v}});
-const route=()=>{const h=location.hash.slice(1);show(['vender','ventas','productos'].includes(h)?h:'vender')};
+const route=()=>{const h=location.hash.slice(1);show(['vender','pedidos','ventas','productos'].includes(h)?h:'vender')};
 addEventListener('hashchange',route);
 
 // ---------- Eventos ----------
@@ -91,14 +99,14 @@ $('#cobrar').addEventListener('click',()=>{const t=total();if(!t)return;
  const r=num($('#recibe').value);if(pago==='Efectivo'&&r&&r<t){toast('El efectivo recibido no alcanza');return}
  const items=Object.entries(cart).map(([id,q])=>{const p=st.prods.find(x=>x.id===id);if(p.s!=null)p.s-=q;return{id,n:p.n,p:p.p,q,e:p.e||''}});
  const d=new Date();const f=hoy()+'T'+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
- st.ventas.push({id:'v'+Date.now(),f,cl:$('#cliente').value.trim(),m:pago,t,items});save();
+ const venta={id:'v'+Date.now(),f,cl:$('#cliente').value.trim(),m:pago,t,items};st.ventas.push(venta);save();window.NubeAdmin?.guardarVenta(venta);
  toast('Venta registrada: '+cop(t)+(pago==='Efectivo'&&r?' · cambio '+cop(r-t):''));
  cart={};$('#cliente').value='';$('#recibe').value='';renderVender()});
 $('#dia').value=hoy();$('#dia').addEventListener('change',renderVentas);
 $('#tv').addEventListener('click',e=>{const b=e.target.closest('[data-anular]');if(!b)return;
  if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='¿Seguro?';return}
  const v=st.ventas.find(x=>x.id===b.dataset.anular);v.items.forEach(i=>{const p=st.prods.find(x=>x.id===i.id);if(p&&p.s!=null)p.s+=i.q});
- st.ventas=st.ventas.filter(x=>x!==v);save();renderVentas();toast('Venta anulada')});
+ st.ventas=st.ventas.filter(x=>x!==v);save();window.NubeAdmin?.borrarVenta(v.id);renderVentas();toast('Venta anulada')});
 $('#pf').addEventListener('submit',e=>{e.preventDefault();const n=$('#pn').value.trim(),c=$('#pc').value.trim(),p=num($('#pp').value),s=$('#ps').value.trim(),em=$('#pe').value.trim();
  if(!n||!c||!p){toast('Completa nombre, categoría y precio');return}
  st.prods.push({id:'p'+(st.nid++),n,c,p,s:s===''?null:num(s),e:em,d:''});save();e.target.reset();renderProds();toast('Producto agregado')});
@@ -108,5 +116,22 @@ $('#tp').addEventListener('change',e=>{const i=e.target.closest('input');if(!i)r
 $('#tp').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;
  if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='¿Seguro?';return}
  st.prods=st.prods.filter(p=>p.id!==b.dataset.del);delete cart[b.dataset.del];save();renderProds()});
+$('#lp').addEventListener('click',e=>{const b=e.target.closest('[data-vender],[data-descartar]');if(!b)return;
+ const o=pedidos.find(x=>x.id===(b.dataset.vender||b.dataset.descartar));if(!o)return;
+ if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent=b.dataset.vender?'¿Confirmar venta?':'¿Seguro?';return}
+ if(b.dataset.descartar){window.NubeAdmin?.cerrarPedido(o.id,'descartado');toast('Pedido descartado');return}
+ let its=[];try{its=JSON.parse(o.items)}catch(e){}
+ const items=its.map(i=>{const p=st.prods.find(x=>x.id===i.id);if(p&&p.s!=null)p.s=Math.max(0,p.s-i.q);return{id:i.id,n:i.n,p:i.p,q:i.q,e:i.e||''}});
+ const d=new Date();const f=hoy()+'T'+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+ const m=['Nequi','Bancolombia','Efectivo','Daviplata','Tarjeta'].includes(o.pago)?o.pago:'Nequi';
+ const venta={id:'v'+Date.now(),f,cl:(o.cliente||'Tienda virtual')+' (web)',m,t:items.reduce((a,i)=>a+i.p*i.q,0),items};
+ st.ventas.push(venta);save();window.NubeAdmin?.guardarVenta(venta);window.NubeAdmin?.cerrarPedido(o.id,'vendido');toast('Venta registrada: '+cop(venta.t))});
+
+// Conexión con la nube (js/nube-admin.js)
+window.POS={
+ estado:()=>st,
+ catalogo:(prods,nid)=>{st.prods=prods;st.nid=Math.max(nid||0,st.nid||0);guardarLocal();const v=document.querySelector('.view.on')?.id;if(v==='vender')renderVender();if(v==='productos')renderProds()},
+ ventas:vs=>{st.ventas=vs;guardarLocal();if($('#ventas').classList.contains('on'))renderVentas()},
+ pedidos:ps=>{pedidos=ps;renderPedidos()}};
 route();
 }

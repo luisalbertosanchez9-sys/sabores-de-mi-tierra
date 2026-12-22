@@ -1,0 +1,35 @@
+rules_version = '2';
+// Reglas de seguridad de la base de datos de Sabores de mi Tierra (se pegan en Firebase › Firestore › Reglas).
+// - Cualquiera puede LEER el catálogo (la tienda lo necesita).
+// - Los clientes solo pueden CREAR pedidos nuevos, con campos y tamaños controlados.
+// - Todo lo demás (cambiar productos, ver ventas, ver pedidos) exige iniciar sesión con un correo administrador.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function esAdmin() {
+      return request.auth != null
+        && request.auth.token.email in ['luisalbertosanchez12346789@gmail.com'];
+    }
+    function texto(c, max) {
+      return request.resource.data[c] is string && request.resource.data[c].size() <= max;
+    }
+
+    match /tienda/catalogo {
+      allow read: if true;
+      allow write: if esAdmin();
+    }
+
+    match /ventas/{id} {
+      allow read, write: if esAdmin();
+    }
+
+    match /pedidos/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['f', 'cliente', 'dir', 'ciudad', 'pago', 'nota', 'items', 'total', 'estado'])
+        && request.resource.data.estado == 'nuevo'
+        && texto('f', 40) && texto('cliente', 300) && texto('dir', 300) && texto('ciudad', 300)
+        && texto('pago', 40) && texto('nota', 300) && texto('items', 8000)
+        && request.resource.data.total is int
+        && request.resource.data.total >= 0 && request.resource.data.total < 100000000;
+      allow read, update, delete: if esAdmin();
+    }
+  }
+}

@@ -82,3 +82,24 @@ td input{width:100%;padding:6px 8px;min-height:40px}
 
 /* Fotos de productos */
 .prod .pimg{width:100%;height:70px;object-fit:contain;border-radius:10px}
+
+/* ---------- Inicio de sesión y nube ---------- */
+.login{display:none;position:fixed;inset:0;z-index:50;background:var(--choco);place-items:center;padding:20px}
+body.sin-sesion .login{display:grid}
+body.sin-sesion>header,body.sin-sesion>main{display:none}
+.lbox{background:light-dark(#fffaf1,#24160d);color:inherit;border-radius:22px;padding:28px 24px;width:min(380px,100%);display:flex;flex-direction:column;gap:14px;text-align:center;box-shadow:0 20px 50px rgb(0 0 0/.35)}
+.lbox img{width:84px;height:84px;border-radius:50%;object-fit:cover;margin:0 auto;border:4px solid var(--crema)}
+.lbox h1{margin:0;font:800 28px "Baloo 2"}.lbox p{margin:0}
+.lbox label{display:flex;flex-direction:column;gap:6px;text-align:left;font-weight:700}
+.lbox input{min-height:48px;border-radius:12px;border:2px solid var(--line);padding:0 14px;font:600 17px "Nunito Sans";background:transparent;color:inherit}
+.lerr{color:light-dark(#9c2a1c,#f0a58f);font-weight:700;min-height:1em}
+.lolvido{background:none;border:0;color:inherit;text-decoration:underline;font:600 15px "Nunito Sans";cursor:pointer}
+.sesion{margin-left:auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:flex-end}
+.sesion a{color:inherit;font-weight:800}.sesion span{font-size:13px;opacity:.85}
+.pedidos{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+.pedido{border:2px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px;background:light-dark(#fffaf1,#24160d)}
+.pedido .ph{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.pedido .ph span{font-size:13px;opacity:.75}
+.pedido ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px}
+.pedido li{display:flex;justify-content:space-between;gap:10px}.pedido .pd{margin:0;font-size:14px;opacity:.85}
+.pedido .pt{display:flex;justify-content:space-between;font-size:18px;border-top:1px solid var(--line);padding-top:8px}
+.pedido .pa{display:flex;gap:10px}.pedido .pa .btn{min-height:44px;font-size:16px}.pedido .pa .ghost{width:auto;padding:0 16px}
